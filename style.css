@@ -90,3 +90,7 @@ body{padding-bottom:calc(68px + env(safe-area-inset-bottom))}
 .pin.label-overlaps .pin-label{visibility:hidden}
 .pin:hover,.pin:focus-visible{z-index:2}
 .pin:hover .pin-label,.pin:focus-visible .pin-label{visibility:visible}
+
+.app-update{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:14px;padding:5px 6px 5px 14px;border:1px solid var(--line);border-radius:12px;background:#ecefe4;color:var(--accent);font-size:13px}
+.app-update button{min-height:44px;padding:0 15px;border:0;border-radius:8px;background:var(--accent);color:white;font-size:13px;font-weight:700;white-space:nowrap}
+.app-update button:disabled{opacity:.65;cursor:wait}

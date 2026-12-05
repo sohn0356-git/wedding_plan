@@ -22,6 +22,8 @@ jobs:
           mkdir _site
           cp index.html style.css app.js sw.js manifest.webmanifest _site/
           cp -R assets data _site/
+          sed -i "s/const revision = 'local-v7';/const revision = '${GITHUB_SHA}';/" _site/sw.js
+          grep -F "const revision = '${GITHUB_SHA}';" _site/sw.js
       - uses: actions/upload-pages-artifact@v3
         with:
           path: _site

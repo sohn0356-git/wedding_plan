@@ -1,12 +1,20 @@
-const cacheName = 'wedding-note-v6';
+const revision = 'local-v7';
+const cacheName = `wedding-note-${revision}`;
 const shell = [
   './', './index.html', './style.css', './app.js', './manifest.webmanifest',
   './data/venues.json', './data/planner.json', './assets/icon-love-192.png', './assets/icon-love-512.png',
   './assets/icon-love-maskable.png',
 ];
 
+const shellUrls = new Set(shell.map((path) => new URL(path, self.registration.scope).href));
+const indexUrl = new URL('./index.html', self.registration.scope);
+
 self.addEventListener('install', (event) => {
-  event.waitUntil(caches.open(cacheName).then((cache) => cache.addAll(shell)));
+  event.waitUntil(caches.open(cacheName).then((cache) => cache.addAll(shell.map((path) => new Request(path, { cache: 'reload' })))));
+});
+
+self.addEventListener('message', (event) => {
+  if (event.data === 'APPLY_UPDATE') event.waitUntil(self.skipWaiting());
 });
 
 self.addEventListener('activate', (event) => {
@@ -24,6 +32,15 @@ self.addEventListener('fetch', (event) => {
 
   event.respondWith((async () => {
     const cache = await caches.open(cacheName);
+    // Serve the app shell from this worker's release until the next worker takes control.
+    const isAppPage = request.mode === 'navigate' &&
+      (url.pathname === new URL(self.registration.scope).pathname || url.pathname === indexUrl.pathname);
+    const shellUrl = isAppPage ? indexUrl.href : url.href;
+    if (shellUrls.has(shellUrl)) {
+      const saved = await cache.match(shellUrl);
+      if (saved) return saved;
+    }
+
     try {
       const response = await fetch(request);
       if (response.ok) await cache.put(request, response.clone());

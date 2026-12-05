@@ -29,6 +29,54 @@ function element(tag, text, className) {
   return node;
 }
 
+async function setupAppUpdates() {
+  const serviceWorker = navigator.serviceWorker;
+  const notice = byId('app-update');
+  const button = byId('app-update-button');
+  const status = byId('app-update-status');
+  let applying = false;
+  const registration = await serviceWorker.register('./sw.js', { updateViaCache: 'none' });
+
+  function showWaitingUpdate() {
+    if (applying) return;
+    notice.hidden = !(serviceWorker.controller && registration.waiting);
+  }
+
+  function watchInstallation() {
+    const installing = registration.installing;
+    installing?.addEventListener('statechange', showWaitingUpdate);
+  }
+
+  registration.addEventListener('updatefound', watchInstallation);
+  watchInstallation();
+  showWaitingUpdate();
+
+  serviceWorker.addEventListener('controllerchange', () => {
+    if (applying) location.reload();
+    else showWaitingUpdate();
+  });
+  button.addEventListener('click', () => {
+    const worker = registration.waiting;
+    if (!worker) {
+      showWaitingUpdate();
+      return;
+    }
+    applying = true;
+    button.disabled = true;
+    status.textContent = '업데이트 중이에요.';
+    worker.postMessage('APPLY_UPDATE');
+  });
+
+  function checkForUpdate() {
+    if (!document.hidden && navigator.onLine) registration.update().catch(() => {});
+  }
+
+  document.addEventListener('visibilitychange', checkForUpdate);
+  window.addEventListener('online', checkForUpdate);
+}
+
+if ('serviceWorker' in navigator) setupAppUpdates().catch(console.error);
+
 const navigation = [...document.querySelectorAll('.bottom-nav a')];
 
 function showSection() {
@@ -387,8 +435,4 @@ try {
   console.error(error);
   byId('load-error').hidden = false;
   mapMessage.textContent = '예식장 위치를 불러올 수 없어요';
-}
-
-if ('serviceWorker' in navigator) {
-  navigator.serviceWorker.register('./sw.js').catch(console.error);
 }
