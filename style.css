@@ -132,3 +132,6 @@ body{padding-bottom:calc(68px + env(safe-area-inset-bottom))}
 .calendar-day.has-booking::after{content:"";position:absolute;bottom:4px;width:4px;height:4px;border-radius:50%;background:var(--accent)}
 .calendar-bookings-title{margin:22px 0 10px}
 #calendar-status{color:var(--muted);font-size:14px}
+
+#district-labels{position:absolute;inset:0;pointer-events:none}
+.district-label{position:absolute;translate:-50% -50%;white-space:nowrap;color:#373a42;font-size:12px;font-weight:800;line-height:1.2;text-shadow:1px 1px white,-1px 1px white,1px -1px white,-1px -1px white}

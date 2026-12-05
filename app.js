@@ -1,6 +1,7 @@
 const byId = (id) => document.getElementById(id);
 const map = byId('map');
 const tiles = byId('tiles');
+const districtLayer = byId('district-labels');
 const pins = byId('pins');
 const clusterLayer = byId('map-clusters');
 const mapMessage = byId('map-message');
@@ -370,6 +371,7 @@ const maxZoom = 19;
 let zoom = 15;
 let center;
 let markers = [];
+let districtLabels = [];
 let tileNodes = new Map();
 let clusterNodes = new Map();
 
@@ -415,7 +417,7 @@ function renderMap() {
           updateMapMessage();
         });
         const wrappedX = ((x % tileCount) + tileCount) % tileCount;
-        tile.src = `https://tile.openstreetmap.org/${tileZoom}/${wrappedX}/${y}.png`;
+        tile.src = `https://basemaps.cartocdn.com/rastertiles/voyager_nolabels/${tileZoom}/${wrappedX}/${y}.png`;
         tiles.append(tile);
       }
       tile.style.width = tile.style.height = `${displayTileSize}px`;
@@ -440,8 +442,43 @@ function renderMap() {
     pin.hidden = Math.abs(dx) > width / 2 || Math.abs(dy) > height / 2;
   }
   layoutPinLabels(width, renderClusters(width, height));
+  renderDistrictLabels(width, height);
   byId('zoom-in').disabled = zoom === maxZoom;
   byId('zoom-out').disabled = zoom === minZoom;
+}
+
+function renderDistrictLabels(width, height) {
+  const visible = [];
+  for (const { district, label } of districtLabels) {
+    const point = project(district, zoom);
+    const x = point.x - center.x + width / 2;
+    const y = point.y - center.y + height / 2;
+    const inView = zoom >= 10 && x >= 22 && x <= width - 22 && y >= 12 && y <= height - 12;
+    label.hidden = !inView;
+    if (label.hidden) continue;
+    const halfWidth = label.offsetWidth / 2;
+    label.hidden = visible.some((point) =>
+      Math.abs(point.x - x) < point.halfWidth + halfWidth + 2 && Math.abs(point.y - y) < 16);
+    if (label.hidden) continue;
+    label.style.left = `${x}px`;
+    label.style.top = `${y}px`;
+    visible.push({ x, y, halfWidth });
+  }
+}
+
+async function loadDistrictLabels() {
+  try {
+    const response = await fetch('./data/districts.json');
+    if (!response.ok) throw new Error(`District data HTTP ${response.status}`);
+    districtLabels = (await response.json()).map((district) => {
+      const label = element('span', district.name, 'district-label');
+      districtLayer.append(label);
+      return { district, label };
+    });
+    if (center) renderDistrictLabels(map.clientWidth, map.clientHeight);
+  } catch (error) {
+    console.error(error);
+  }
 }
 
 function renderClusters(width, height) {
@@ -678,6 +715,8 @@ function addVenue(venue) {
   pins.append(pin);
   markers.push({ venue, pin, label });
 }
+
+if (selectedVenueId === null) loadDistrictLabels();
 
 try {
   const response = await fetch('./data/venues.json');
