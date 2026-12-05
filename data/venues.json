@@ -31,9 +31,9 @@
       "websiteUrl": "https://www.hotelamanti.com/",
       "notes": "방문 상담에서 희망 예식 시간, 보증 인원, 주차 지원과 식대에 포함된 항목을 확인하기.",
       "ratings": {
-        "parking": null,
-        "meal": null,
-        "hall": null
+        "parking": 8,
+        "meal": 8,
+        "hall": 9
       }
     },
     {
@@ -66,9 +66,9 @@
       "websiteUrl": "http://www.k-turtle.co.kr/",
       "notes": null,
       "ratings": {
-        "parking": null,
-        "meal": null,
-        "hall": null
+        "parking": 7,
+        "meal": 8,
+        "hall": 8
       }
     },
     {
@@ -101,9 +101,9 @@
       "websiteUrl": "http://blog.naver.com/swtower7",
       "notes": null,
       "ratings": {
-        "parking": null,
-        "meal": null,
-        "hall": null
+        "parking": 9,
+        "meal": 8,
+        "hall": 9
       }
     },
     {
@@ -136,9 +136,9 @@
       "websiteUrl": "http://www.dmcwedding.co.kr",
       "notes": null,
       "ratings": {
-        "parking": null,
-        "meal": null,
-        "hall": null
+        "parking": 10,
+        "meal": 9,
+        "hall": 9
       }
     },
     {
@@ -171,9 +171,9 @@
       "websiteUrl": "http://www.withus.kr",
       "notes": null,
       "ratings": {
-        "parking": null,
-        "meal": null,
-        "hall": null
+        "parking": 6,
+        "meal": 9,
+        "hall": 9
       }
     },
     {
@@ -206,9 +206,9 @@
       "websiteUrl": "https://jamsil.theconvention.co.kr",
       "notes": null,
       "ratings": {
-        "parking": null,
-        "meal": null,
-        "hall": null
+        "parking": 7,
+        "meal": 9,
+        "hall": 9
       }
     },
     {
@@ -241,9 +241,9 @@
       "websiteUrl": "https://botanicparkwedding.com/",
       "notes": null,
       "ratings": {
-        "parking": null,
-        "meal": null,
-        "hall": null
+        "parking": 9,
+        "meal": 9,
+        "hall": 9
       }
     },
     {
@@ -276,9 +276,9 @@
       "websiteUrl": "https://www.instagram.com/thechapel_official/",
       "notes": null,
       "ratings": {
-        "parking": null,
-        "meal": null,
-        "hall": null
+        "parking": 5,
+        "meal": 8,
+        "hall": 10
       }
     },
     {
@@ -311,9 +311,9 @@
       "websiteUrl": "https://thechapel.co.kr",
       "notes": null,
       "ratings": {
-        "parking": null,
-        "meal": null,
-        "hall": null
+        "parking": 6,
+        "meal": 9,
+        "hall": 10
       }
     },
     {
@@ -346,9 +346,9 @@
       "websiteUrl": "http://www.apelgamo.com",
       "notes": null,
       "ratings": {
-        "parking": null,
-        "meal": null,
-        "hall": null
+        "parking": 7,
+        "meal": 9,
+        "hall": 9
       }
     },
     {
@@ -381,9 +381,9 @@
       "websiteUrl": "http://www.apelgamo.com",
       "notes": null,
       "ratings": {
-        "parking": null,
-        "meal": null,
-        "hall": null
+        "parking": 8,
+        "meal": 10,
+        "hall": 8
       }
     },
     {
@@ -416,9 +416,9 @@
       "websiteUrl": "https://eltower.co.kr",
       "notes": null,
       "ratings": {
-        "parking": null,
-        "meal": null,
-        "hall": null
+        "parking": 9,
+        "meal": 9,
+        "hall": 9
       }
     },
     {
@@ -451,9 +451,9 @@
       "websiteUrl": "http://www.l65hotelwedding.co.kr",
       "notes": null,
       "ratings": {
-        "parking": null,
-        "meal": null,
-        "hall": null
+        "parking": 8,
+        "meal": 9,
+        "hall": 9
       }
     },
     {
@@ -486,9 +486,9 @@
       "websiteUrl": "https://www.grandhill.co.kr",
       "notes": null,
       "ratings": {
-        "parking": null,
-        "meal": null,
-        "hall": null
+        "parking": 9,
+        "meal": 9,
+        "hall": 10
       }
     },
     {
@@ -521,9 +521,9 @@
       "websiteUrl": "https://www.g-towerconvention.kr",
       "notes": null,
       "ratings": {
-        "parking": null,
-        "meal": null,
-        "hall": null
+        "parking": 10,
+        "meal": 9,
+        "hall": 9
       }
     },
     {
@@ -556,9 +556,9 @@
       "websiteUrl": "http://srwedding.co.kr/",
       "notes": null,
       "ratings": {
-        "parking": null,
-        "meal": null,
-        "hall": null
+        "parking": 8,
+        "meal": 9,
+        "hall": 9
       }
     }
   ]
