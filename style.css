@@ -25,7 +25,7 @@ h2{font-size:clamp(36px,4vw,49px);margin:0}
 .map.is-dragging,.map.is-dragging a{cursor:grabbing}
 #tiles img,.pin{position:absolute}
 #tiles img{width:256px;height:256px;pointer-events:none}
-#tiles{position:absolute;inset:0;filter:saturate(.22) contrast(.86) brightness(1.14);opacity:.8;pointer-events:none}
+#tiles{position:absolute;inset:0;filter:saturate(.62) contrast(.94) brightness(1.06);opacity:.94;pointer-events:none}
 .map-controls{position:absolute;right:12px;top:12px;z-index:2;display:grid;border:1px solid var(--line);border-radius:7px;overflow:hidden}
 .map-controls button{width:39px;height:39px;border:0;background:var(--white);font-size:21px}
 .map-controls button+button{border-top:1px solid var(--line)}
