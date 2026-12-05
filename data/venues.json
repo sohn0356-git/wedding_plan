@@ -560,6 +560,76 @@
         "meal": 9,
         "hall": 9
       }
+    },
+    {
+      "id": "dinoche-convention",
+      "name": "디노체컨벤션",
+      "hall": "아트홀",
+      "area": "서울 성동구 · 왕십리역",
+      "address": "서울 성동구 왕십리광장로 17, 비트플렉스 6~7층",
+      "location": {
+        "lat": 37.5614086,
+        "lng": 127.0384812
+      },
+      "photos": [
+        {
+          "src": "https://choicehalls.com/dinocheconvention/wp-content/uploads/sites/116/2026/09/dinocheconvention-hero.webp",
+          "alt": "디노체컨벤션 아트홀",
+          "caption": "사진 출처 · 초이스홀",
+          "sourceUrl": "https://choicehalls.com/dinocheconvention/"
+        }
+      ],
+      "pricing": {
+        "currency": "KRW",
+        "hallRental": null,
+        "mealPerGuest": null,
+        "minimumGuests": null
+      },
+      "eventDateTime": null,
+      "isExample": false,
+      "directionsUrl": "https://map.naver.com/p/search/%EB%94%94%EB%85%B8%EC%B2%B4%EC%BB%A8%EB%B2%A4%EC%85%98",
+      "websiteUrl": null,
+      "notes": "왕십리역과 연결된 비트플렉스의 단독홀. 층고 약 10m, 6~7층 연회장 뷔페. 쇼핑몰 공용 주차장이라 주말 입차 대기가 있다는 후기가 있어요.",
+      "ratings": {
+        "parking": 7,
+        "meal": 8,
+        "hall": 9
+      }
+    },
+    {
+      "id": "les-noces-blanche",
+      "name": "레노스블랑쉬",
+      "hall": "블랑쉬홀",
+      "area": "서울 성동구 · 왕십리역·행당동",
+      "address": "서울 성동구 고산자로 202",
+      "location": {
+        "lat": 37.558251,
+        "lng": 127.0344189
+      },
+      "photos": [
+        {
+          "src": "https://choicehalls.com/lesnocesblanche/wp-content/uploads/sites/117/2026/09/lesnocesblanche-hero.webp",
+          "alt": "레노스블랑쉬 블랑쉬홀",
+          "caption": "사진 출처 · 초이스홀",
+          "sourceUrl": "https://choicehalls.com/lesnocesblanche/"
+        }
+      ],
+      "pricing": {
+        "currency": "KRW",
+        "hallRental": null,
+        "mealPerGuest": null,
+        "minimumGuests": null
+      },
+      "eventDateTime": null,
+      "isExample": false,
+      "directionsUrl": "https://map.naver.com/p/search/%EB%A0%88%EB%85%B8%EC%8A%A4%EB%B8%94%EB%9E%91%EC%89%AC",
+      "websiteUrl": null,
+      "notes": "왕십리역 9번 출구 인근 어두운 단독홀. 뷔페 하객 후기는 대체로 긍정적이며, 일부 좌석은 홀 기둥으로 시야가 가려질 수 있어요. 하객 무료 주차 시간은 상담 시 확인하세요.",
+      "ratings": {
+        "parking": 8,
+        "meal": 8,
+        "hall": 8
+      }
     }
   ]
 }
