@@ -214,7 +214,7 @@ function showVenue(venue) {
 
   const body = element('div', null, 'detail-body');
   const title = element('h1', venue.name);
-  document.title = `${venue.name} · 우리의 결혼 준비`;
+  document.title = `${venue.name} · 현정♡경주 결혼준비`;
   title.id = 'detail-title';
   body.append(title, element('p', [venue.hall, venue.address].filter(Boolean).join(' · ')));
   if (photo?.caption) {
