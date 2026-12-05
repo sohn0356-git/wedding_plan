@@ -408,8 +408,7 @@ function showVenue(venue) {
 function venueLink(venue, className) {
   const link = element('a', null, className);
   link.href = `./?venue=${encodeURIComponent(venue.id)}`;
-  link.target = '_blank';
-  link.rel = 'noopener';
+  link.target = '_self';
   return link;
 }
 
