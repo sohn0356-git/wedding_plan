@@ -305,13 +305,15 @@ function renderMap() {
   const height = map.clientHeight;
   const left = center.x - width / 2;
   const top = center.y - height / 2;
-  const tileCount = 2 ** zoom;
+  const tileZoom = Math.floor(zoom);
+  const tileCount = 2 ** tileZoom;
+  const displayTileSize = tileSize * 2 ** (zoom - tileZoom);
   const nextTiles = new Map();
 
-  for (let y = Math.floor(top / tileSize); y <= Math.floor((top + height) / tileSize); y++) {
+  for (let y = Math.floor(top / displayTileSize); y <= Math.floor((top + height) / displayTileSize); y++) {
     if (y < 0 || y >= tileCount) continue;
-    for (let x = Math.floor(left / tileSize); x <= Math.floor((left + width) / tileSize); x++) {
-      const key = `${zoom}/${x}/${y}`;
+    for (let x = Math.floor(left / displayTileSize); x <= Math.floor((left + width) / displayTileSize); x++) {
+      const key = `${tileZoom}/${x}/${y}`;
       let tile = tileNodes.get(key);
       if (!tile) {
         tile = element('img');
@@ -322,11 +324,12 @@ function renderMap() {
           updateMapMessage();
         });
         const wrappedX = ((x % tileCount) + tileCount) % tileCount;
-        tile.src = `https://tile.openstreetmap.org/${zoom}/${wrappedX}/${y}.png`;
+        tile.src = `https://tile.openstreetmap.org/${tileZoom}/${wrappedX}/${y}.png`;
         tiles.append(tile);
       }
-      tile.style.left = `${x * tileSize - left}px`;
-      tile.style.top = `${y * tileSize - top}px`;
+      tile.style.width = tile.style.height = `${displayTileSize}px`;
+      tile.style.left = `${x * displayTileSize - left}px`;
+      tile.style.top = `${y * displayTileSize - top}px`;
       nextTiles.set(key, tile);
     }
   }
@@ -338,7 +341,7 @@ function renderMap() {
 
   for (const { venue, pin } of markers) {
     const point = project(venue.location, zoom);
-    const worldWidth = tileSize * tileCount;
+    const worldWidth = displayTileSize * tileCount;
     const dx = point.x - center.x - Math.round((point.x - center.x) / worldWidth) * worldWidth;
     const dy = point.y - center.y;
     pin.style.left = `${width / 2 + dx}px`;
@@ -378,12 +381,25 @@ function layoutPinLabels(width) {
   });
 }
 
-function setZoom(next) {
-  if (!center || next < minZoom || next > maxZoom) return;
-  const scale = 2 ** (next - zoom);
-  center = { x: center.x * scale, y: center.y * scale };
-  zoom = next;
+function applyMapView(nextZoom, x, y) {
+  const world = tileSize * 2 ** nextZoom;
+  zoom = nextZoom;
+  center = {
+    x: ((x % world) + world) % world,
+    y: Math.max(0, Math.min(world, y)),
+  };
   renderMap();
+}
+
+function limitZoom(level) {
+  return Math.max(minZoom, Math.min(maxZoom, level));
+}
+
+function setZoom(next) {
+  if (!center) return;
+  const level = limitZoom(next);
+  const scale = 2 ** (level - zoom);
+  applyMapView(level, center.x * scale, center.y * scale);
 }
 
 function fitVenues() {
@@ -411,21 +427,62 @@ new ResizeObserver(() => {
 }).observe(map);
 
 let drag;
+let pinch;
 map.addEventListener('pointerdown', (event) => {
-  if (!center || event.button !== 0 || event.target.closest('a, button')) return;
+  if (!center || pinch || !event.isPrimary || event.button !== 0 || event.target.closest('a, button')) return;
   drag = { id: event.pointerId, x: event.clientX, y: event.clientY, center };
   map.setPointerCapture(event.pointerId);
 });
 map.addEventListener('pointermove', (event) => {
   if (drag?.id !== event.pointerId) return;
-  const size = tileSize * 2 ** zoom;
-  center = {
-    x: ((drag.center.x + drag.x - event.clientX) % size + size) % size,
-    y: Math.max(0, Math.min(size, drag.center.y + drag.y - event.clientY)),
-  };
-  renderMap();
+  applyMapView(zoom, drag.center.x + drag.x - event.clientX, drag.center.y + drag.y - event.clientY);
 });
 map.addEventListener('lostpointercapture', () => { drag = undefined; });
+
+function pinchGeometry(touches) {
+  const [first, second] = touches;
+  const bounds = map.getBoundingClientRect();
+  const dx = second.clientX - first.clientX;
+  const dy = second.clientY - first.clientY;
+  return {
+    distance: Math.max(1, Math.hypot(dx, dy)),
+    x: (first.clientX + second.clientX) / 2 - bounds.left - bounds.width / 2,
+    y: (first.clientY + second.clientY) / 2 - bounds.top - bounds.height / 2,
+  };
+}
+
+function mapTouches(event) {
+  return Array.from(event.touches).filter((touch) => map.contains(touch.target));
+}
+
+map.addEventListener('touchstart', (event) => {
+  const touches = mapTouches(event);
+  if (!center || touches.length !== 2) return;
+  event.preventDefault();
+  drag = undefined;
+  const gesture = pinchGeometry(touches);
+  pinch = {
+    distance: gesture.distance,
+    zoom,
+    x: center.x + gesture.x,
+    y: center.y + gesture.y,
+  };
+}, { passive: false });
+
+map.addEventListener('touchmove', (event) => {
+  const touches = mapTouches(event);
+  if (!pinch || touches.length !== 2) return;
+  event.preventDefault();
+  const gesture = pinchGeometry(touches);
+  const level = limitZoom(pinch.zoom + Math.log2(gesture.distance / pinch.distance));
+  const scale = 2 ** (level - pinch.zoom);
+  applyMapView(level, pinch.x * scale - gesture.x, pinch.y * scale - gesture.y);
+}, { passive: false });
+
+map.addEventListener('touchend', (event) => {
+  if (mapTouches(event).length < 2) pinch = undefined;
+});
+map.addEventListener('touchcancel', () => { pinch = undefined; });
 
 function addVenue(venue) {
   const card = venueLink(venue, 'venue-card');

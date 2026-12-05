@@ -6,11 +6,11 @@
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
-  "background_color": "#f8f5ee",
-  "theme_color": "#f8f5ee",
+  "background_color": "#fff5f8",
+  "theme_color": "#fff5f8",
   "icons": [
-    { "src": "./assets/icon-love-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
-    { "src": "./assets/icon-love-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
-    { "src": "./assets/icon-love-maskable.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+    { "src": "./assets/icon-blush-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "./assets/icon-blush-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "./assets/icon-blush-maskable.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
   ]
 }

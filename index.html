@@ -3,12 +3,12 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#f8f5ee">
+  <meta name="theme-color" content="#fff5f8">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="description" content="지도에서 예식장 위치를 살펴보고 견적과 일정을 정리하는 개인 결혼 준비 노트">
   <link rel="manifest" href="./manifest.webmanifest">
-  <link rel="icon" href="./assets/icon-love-192.png">
-  <link rel="apple-touch-icon" href="./assets/icon-love-192.png">
+  <link rel="icon" href="./assets/icon-blush-192.png">
+  <link rel="apple-touch-icon" href="./assets/icon-blush-192.png">
   <link rel="stylesheet" href="./style.css">
   <script src="./app.js" type="module"></script>
   <title>우리의 결혼 준비</title>
@@ -17,7 +17,7 @@
   <main>
     <div id="app-update" class="app-update" hidden>
       <span id="app-update-status" role="status">새 버전이 준비됐어요.</span>
-      <button id="app-update-button" type="button">업데이트</button>
+      <button id="app-update-button" type="button"><span aria-hidden="true">↻</span> 업데이트</button>
     </div>
     <section id="venues" class="venues" aria-labelledby="venues-title">
       <div class="section-heading">
@@ -26,7 +26,7 @@
           <button id="install" class="install" type="button" hidden>홈 화면에 추가</button>
         </div>
         <h2 id="venues-title">예식장 지도</h2>
-        <p>지도 위 핀을 누르면 예식장 상세 정보가 열려요.</p>
+        <p>두 손가락으로 지도를 확대하거나 축소하고, 핀을 눌러 상세 정보를 보세요.</p>
       </div>
       <div class="venue-layout">
         <div class="map-frame">
