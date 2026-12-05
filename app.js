@@ -232,9 +232,23 @@ function showVenue(venue) {
   const ratings = element('dl', null, 'venue-ratings');
   for (const [key, label] of [['parking', '주차'], ['meal', '식사'], ['hall', '홀']]) {
     const score = venue.ratings?.[key];
-    const value = Number.isFinite(score) && score >= 0 && score <= 10 ? `★ ${score / 2} / 5` : '미평가';
     const field = element('div');
-    field.append(element('dt', label), element('dd', value));
+    const value = element('dd');
+    if (Number.isFinite(score) && score >= 0 && score <= 10) {
+      const filled = Math.round(score) / 2;
+      const stars = element('span', null, 'rating-stars');
+      stars.setAttribute('role', 'img');
+      stars.setAttribute('aria-label', `별 5개 중 ${filled}개`);
+      for (let index = 0; index < 5; index++) {
+        const fill = filled - index;
+        const kind = fill >= 1 ? 'full' : fill === 0.5 ? 'half' : 'empty';
+        const star = element('span', '★︎', `rating-star rating-star--${kind}`);
+        star.setAttribute('aria-hidden', 'true');
+        stars.append(star);
+      }
+      value.append(stars);
+    } else value.textContent = '미평가';
+    field.append(element('dt', label), value);
     ratings.append(field);
   }
   body.append(element('h2', '예식장 평가', 'rating-heading'), ratings);

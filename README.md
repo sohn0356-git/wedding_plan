@@ -48,4 +48,4 @@ OpenStreetMap 배경 지도에 예식장 핀을 표시합니다. 정적 호스�
 
 ### 예식장 평가
 
-각 식장의 `ratings.parking`(주차), `ratings.meal`(식사), `ratings.hall`(홀)에 0~10 사이 숫자를 넣으면 상세 페이지에 표시합니다. `null`은 미평가로 표시합니다.
+각 식장의 `ratings.parking`(주차), `ratings.meal`(식사), `ratings.hall`(홀)에 0~10 사이 숫자를 넣으면 상세 페이지에 별 다섯 개를 기준으로 반 별 단위로 표시합니다. `null`은 미평가로 표시합니다.
