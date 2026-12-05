@@ -132,7 +132,7 @@ function reservationRow({ name, when, kind }) {
   const row = element('li', null, 'reservation-row');
   const time = element('time', date.format(timestamp));
   time.dateTime = when;
-  row.append(element('strong', kind === 'visit' ? `방문 · ${name}` : kind === 'reservation' ? `예약 · ${name}` : name), time);
+  row.append(element('strong', kind === 'incognito' ? `암행 · ${name}` : kind === 'visit' ? `방문 · ${name}` : kind === 'reservation' ? `예약 · ${name}` : name), time);
   return { row, timestamp, kind };
 }
 
