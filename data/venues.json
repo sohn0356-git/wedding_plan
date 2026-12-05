@@ -405,6 +405,13 @@
       "locationVerification": "당산역 인근 근사 좌표, 건물 중심점 미검증",
       "photos": [
         {
+          "src": "https://www.ifamily.co.kr/image/icard/339519/5f7d8a45e5ece_3232256099.jpg",
+          "alt": "그랜드홀 내부",
+          "caption": "그랜드홀 · 아이웨딩 공개 사진 (리뉴얼 전)",
+          "sourceUrl": "https://www.iwedding.co.kr/contents/detail/39573",
+          "fallbackSrc": "https://weddingcrowd.kr/data/hall/2406/20210423141138_1-7.jpg"
+        },
+        {
           "src": "https://www.grandconvention.co.kr/attachList/upload/hall/c20200601094811140/p20200601104416247/add20251207140135767.jpg",
           "alt": "리젠시홀 전체",
           "caption": "리젠시홀 · 공식 홈페이지",
