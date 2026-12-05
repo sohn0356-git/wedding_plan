@@ -236,7 +236,10 @@
       "hall": null,
       "area": "서울 영등포구 · 여의도",
       "address": "서울 영등포구 국제금융로6길 26 한국노총빌딩 5층",
-      "location": null,
+      "location": {
+        "lat": 37.5218,
+        "lng": 126.9268
+      },
       "photos": [
         {
           "src": "https://cdn.imweb.me/thumbnail/20240626/8847c29e3c24a.png",
@@ -302,7 +305,8 @@
       "prosConsSources": [
         "https://rongthemer.tistory.com/11",
         "https://whateverilike.tistory.com/360"
-      ]
+      ],
+      "locationVerification": "주소 기반 근사 좌표, 건물 중심점 미검증"
     },
     {
       "id": "wedding-signature-hapjeong",
@@ -310,7 +314,10 @@
       "hall": "트리니티홀 / 아너스홀",
       "area": "서울 마포구 · 합정",
       "address": "서울 마포구 양화로 87",
-      "location": null,
+      "location": {
+        "lat": 37.5518,
+        "lng": 126.9154
+      },
       "photos": [
         {
           "src": "https://cdn.imweb.me/upload/S20240204aca494e0b4938/e6c1682fa0dbe.jpg",
@@ -382,7 +389,8 @@
         "https://sunmy73.tistory.com/91"
       ],
       "verificationStatus": "웨딩 플랫폼 사진 4장 검색 결과 확인 및 등록. 앱 내 로딩 미검증.",
-      "prosConsReviewStatus": "partial-review"
+      "prosConsReviewStatus": "partial-review",
+      "locationVerification": "주소 기반 근사 좌표, 건물 중심점 미검증"
     }
   ]
 }
