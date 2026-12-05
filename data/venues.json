@@ -1022,7 +1022,32 @@
       "area": "서울 마포구 · 합정",
       "address": "서울 마포구 양화로 87",
       "location": null,
-      "photos": [],
+      "photos": [
+        {
+          "src": "https://cdn.imweb.me/upload/S20240204aca494e0b4938/e6c1682fa0dbe.jpg",
+          "alt": "웨딩시그니처 트리니티홀",
+          "caption": "2층 트리니티홀",
+          "sourceUrl": "https://yozmwedding.co.kr/79/?bmode=view&idx=125529233"
+        },
+        {
+          "src": "https://cdn.imweb.me/thumbnail/20241019/eda96f133fe58.png",
+          "alt": "웨딩시그니처 샹들리에 웨딩홀",
+          "caption": "웨딩홀 내부 · 샹들리에",
+          "sourceUrl": "https://idowedding.kr/seoul-wedding-hall-7/?idx=2"
+        },
+        {
+          "src": "https://cdn.imweb.me/upload/S20240204aca494e0b4938/162ff32e591bb.jpg",
+          "alt": "웨딩시그니처 연회장",
+          "caption": "연회장",
+          "sourceUrl": "https://yozmwedding.co.kr/venue/?bmode=view&idx=19023578"
+        },
+        {
+          "src": "https://cdn.imweb.me/upload/S20240204aca494e0b4938/bb33da3bb34ec.jpg",
+          "alt": "웨딩시그니처 뷔페",
+          "caption": "뷔페 음식",
+          "sourceUrl": "https://yozmwedding.co.kr/venue/?bmode=view&idx=19023578"
+        }
+      ],
       "pricing": {
         "currency": "KRW",
         "hallRental": [
@@ -1067,7 +1092,7 @@
       "prosConsSources": [
         "https://sunmy73.tistory.com/91"
       ],
-      "verificationStatus": "2026-12-05 공식 및 공개 플랫폼 확인; 사진·좌표 미확인",
+      "verificationStatus": "웨딩 플랫폼 사진 4장 검색 결과 확인 및 등록. 앱 내 로딩 미검증.",
       "prosConsReviewStatus": "partial-review"
     }
   ]
