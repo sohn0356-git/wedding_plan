@@ -428,16 +428,36 @@ new ResizeObserver(() => {
 
 let drag;
 let pinch;
+const dragThreshold = 5;
+
+function endMapDrag() {
+  drag = undefined;
+  map.classList.remove('is-dragging');
+}
+
 map.addEventListener('pointerdown', (event) => {
-  if (!center || pinch || !event.isPrimary || event.button !== 0 || event.target.closest('a, button')) return;
-  drag = { id: event.pointerId, x: event.clientX, y: event.clientY, center };
-  map.setPointerCapture(event.pointerId);
+  if (!center || pinch || !event.isPrimary || event.button !== 0) return;
+  drag = { id: event.pointerId, x: event.clientX, y: event.clientY, center, moved: false };
 });
 map.addEventListener('pointermove', (event) => {
   if (drag?.id !== event.pointerId) return;
-  applyMapView(zoom, drag.center.x + drag.x - event.clientX, drag.center.y + drag.y - event.clientY);
+  const dx = event.clientX - drag.x;
+  const dy = event.clientY - drag.y;
+  if (!drag.moved) {
+    if (Math.hypot(dx, dy) < dragThreshold) return;
+    drag.moved = true;
+    map.setPointerCapture(event.pointerId);
+    map.classList.add('is-dragging');
+  }
+  applyMapView(zoom, drag.center.x - dx, drag.center.y - dy);
 });
-map.addEventListener('lostpointercapture', () => { drag = undefined; });
+for (const type of ['pointerup', 'pointercancel', 'lostpointercapture']) {
+  map.addEventListener(type, (event) => {
+    if (type === 'lostpointercapture' && event.target !== map) return;
+    if (drag?.id === event.pointerId) endMapDrag();
+  });
+}
+map.addEventListener('dragstart', (event) => event.preventDefault());
 
 function pinchGeometry(touches) {
   const [first, second] = touches;
@@ -459,7 +479,7 @@ map.addEventListener('touchstart', (event) => {
   const touches = mapTouches(event);
   if (!center || touches.length !== 2) return;
   event.preventDefault();
-  drag = undefined;
+  endMapDrag();
   const gesture = pinchGeometry(touches);
   pinch = {
     distance: gesture.distance,

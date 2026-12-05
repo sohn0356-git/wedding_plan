@@ -21,8 +21,8 @@ h2{font-size:clamp(36px,4vw,49px);margin:0}
 .section-heading>p:last-child{margin:12px 0 24px}
 .venue-layout{display:grid;grid-template-columns:minmax(0,2fr) minmax(235px,1fr);gap:20px}
 .map-frame{position:relative;min-height:360px;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:#f7e5ed}
-.map{position:absolute;inset:0;overflow:hidden;cursor:grab;touch-action:pan-y}
-.map:active{cursor:grabbing}
+.map{position:absolute;inset:0;overflow:hidden;cursor:grab;touch-action:none;user-select:none}
+.map.is-dragging,.map.is-dragging a{cursor:grabbing}
 #tiles img,.pin{position:absolute}
 #tiles img{width:256px;height:256px;pointer-events:none}
 .map-controls{position:absolute;right:12px;top:12px;z-index:2;display:grid;border:1px solid var(--line);border-radius:7px;overflow:hidden}
@@ -83,7 +83,7 @@ body{padding-bottom:calc(68px + env(safe-area-inset-bottom))}
 #reservation-status{font-size:14px;color:var(--muted)}
 
 
-.pin{transform:translate(-50%,-100%);z-index:1;width:34px;height:34px;display:grid;place-items:center;padding:0;border:0;background:transparent;touch-action:manipulation}
+.pin{transform:translate(-50%,-100%);z-index:1;width:34px;height:34px;display:grid;place-items:center;padding:0;border:0;background:transparent}
 .pin-heart{display:grid;place-items:center;width:26px;height:26px;border:2px solid #fff5fa;border-radius:50%;background:#c84075;color:#fff5fa;box-shadow:0 1px 5px #a8316240;font:15px/1 Georgia,serif}
 .pin::after{content:"";position:absolute;bottom:2px;z-index:-1;width:8px;height:8px;rotate:45deg;background:#c84075;border-bottom:1px solid #fff5fa;border-right:1px solid #fff5fa}
 .pin-label{position:absolute;top:50%;translate:0 -50%;display:block;width:max-content;padding:3px 5px;border:1px solid #efc6d8;border-radius:5px;background:#fff6fa;color:#713149;box-shadow:0 1px 4px #a8316222;font-size:10px;font-weight:700;line-height:1.2;white-space:nowrap}
