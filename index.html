@@ -59,16 +59,10 @@
       <div class="section-heading">
         <p class="eyebrow" lang="en">RESERVATIONS</p>
         <h2 id="reservations-title">예약</h2>
-        <p>식장 방문 일정을 이 브라우저에 저장해요. 시간은 한국 시간 기준이에요.</p>
+        <p>예식장 방문 예약을 날짜순으로 볼 수 있어요.</p>
       </div>
-      <ul id="reservation-items" class="todo-items reservation-items" hidden></ul>
-      <p id="reservation-empty">저장한 예약이 없어요.</p>
-      <form id="reservation-form" class="reservation-form">
-        <label>식장 <select id="reservation-venue" required><option value="">식장을 선택해 주세요</option></select></label>
-        <label>일시 <input id="reservation-when" type="datetime-local" required></label>
-        <button type="submit">예약 저장</button>
-      </form>
-      <p id="reservation-status" role="status"></p>
+      <ol id="reservation-items" class="todo-items" hidden></ol>
+      <p id="reservation-status" role="status">예약 목록을 불러오는 중이에요.</p>
     </section>
   </main>
   <nav class="bottom-nav" aria-label="결혼 준비 메뉴">

@@ -76,15 +76,9 @@ body{padding-bottom:calc(68px + env(safe-area-inset-bottom))}
 .timeline-period{color:var(--accent);font-size:12px;font-weight:700}
 .timeline-items h3{font-size:16px;margin:5px 0 0}
 @media(max-width:720px){.planner{padding:28px 0 40px}}
-.reservation-items{margin-bottom:20px}
-.reservation-row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 16px}
+.reservation-row{padding:14px 16px}
 .reservation-row time{display:block;margin-top:4px;color:var(--muted);font-size:13px}
-.reservation-row button,.reservation-form button{border:1px solid var(--line);border-radius:8px;min-height:44px;padding:0 14px;background:var(--white)}
-.reservation-form{display:grid;gap:12px;padding:16px;border:1px solid var(--line);border-radius:10px;background:var(--white)}
-.reservation-form label{display:grid;gap:6px;min-width:0;font-size:14px}
-.reservation-form input,.reservation-form select{font:inherit;font-size:16px;min-width:0;min-height:44px;width:100%;padding:8px;border:1px solid var(--line);border-radius:6px;color:var(--ink);background:var(--paper)}
-.reservation-form button{background:var(--accent);color:white}
-#reservation-status,#reservation-empty{font-size:14px;color:var(--muted)}
+#reservation-status{font-size:14px;color:var(--muted)}
 
 
 .pin{transform:translate(-50%,-100%);z-index:1;width:34px;height:34px;display:grid;place-items:center;padding:0;border:0;background:transparent;touch-action:manipulation}
