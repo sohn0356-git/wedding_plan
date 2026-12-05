@@ -327,8 +327,37 @@ function renderMap() {
     pin.style.top = `${height / 2 + dy}px`;
     pin.hidden = Math.abs(dx) > width / 2 || Math.abs(dy) > height / 2;
   }
+  layoutPinLabels(width);
   byId('zoom-in').disabled = zoom === maxZoom;
   byId('zoom-out').disabled = zoom === minZoom;
+}
+
+function layoutPinLabels(width) {
+  const visible = markers.filter(({ pin }) => !pin.hidden);
+  const iconBounds = visible.map(({ pin }) => {
+    const x = parseFloat(pin.style.left);
+    const y = parseFloat(pin.style.top) - 17;
+    return { left: x - 14, right: x + 14, top: y - 14, bottom: y + 14 };
+  });
+  const occupied = [...iconBounds];
+
+  visible.forEach(({ pin, label }, index) => {
+    const icon = iconBounds[index];
+    const labelWidth = label.offsetWidth;
+    const y = (icon.top + icon.bottom) / 2;
+    const placements = [
+      { side: 'right', left: icon.right + 4 },
+      { side: 'left', left: icon.left - 4 - labelWidth },
+    ];
+    const fit = placements.find(({ left }) => {
+      const right = left + labelWidth;
+      return left >= 3 && right <= width - 3 && !occupied.some((box) =>
+        left < box.right && right > box.left && y - 10 < box.bottom && y + 10 > box.top);
+    });
+    pin.dataset.labelSide = fit?.side ?? (icon.right + labelWidth + 4 <= width ? 'right' : 'left');
+    pin.classList.toggle('label-overlaps', !fit);
+    if (fit) occupied.push({ left: fit.left, right: fit.left + labelWidth, top: y - 10, bottom: y + 10 });
+  });
 }
 
 function setZoom(next) {
@@ -401,12 +430,14 @@ function addVenue(venue) {
   pin.type = 'button';
   pin.setAttribute('aria-label', `${venue.name} 상세 정보`);
   pin.title = venue.name;
-  const heart = element('span', '♡');
+  const heart = element('span', '♥', 'pin-heart');
   heart.setAttribute('aria-hidden', 'true');
-  pin.append(heart);
+  const label = element('span', venue.name, 'pin-label');
+  label.setAttribute('aria-hidden', 'true');
+  pin.append(heart, label);
   pin.addEventListener('click', () => showVenue(venue));
   pins.append(pin);
-  markers.push({ venue, pin });
+  markers.push({ venue, pin, label });
 }
 
 try {

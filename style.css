@@ -25,8 +25,6 @@ h2{font-size:clamp(36px,4vw,49px);margin:0}
 .map:active{cursor:grabbing}
 #tiles img,.pin{position:absolute}
 #tiles img{width:256px;height:256px;pointer-events:none}
-.pin{transform:translate(-50%,-100%);z-index:1;background:var(--accent);color:#fff;border:2px solid white;border-radius:50% 50% 50% 8px;rotate:-45deg;width:44px;height:44px;box-shadow:0 2px 9px #0004;transform-origin:0 0;display:grid;place-items:center;touch-action:manipulation}
-.pin span{rotate:45deg;font-size:22px;line-height:1}
 .map-controls{position:absolute;right:12px;top:12px;z-index:2;display:grid;border:1px solid var(--line);border-radius:7px;overflow:hidden}
 .map-controls button{width:39px;height:39px;border:0;background:var(--white);font-size:21px}
 .map-controls button+button{border-top:1px solid var(--line)}
@@ -54,9 +52,6 @@ dl>div{background:var(--white);padding:13px}
 dt{font-size:12px;color:var(--muted)}dd{margin:6px 0 0;font-size:14px;font-weight:700;line-height:1.4}
 @media(max-width:720px){main,footer{width:calc(100% - 32px)}.venues{padding:28px 0 46px}.venue-layout{grid-template-columns:1fr;gap:12px}.map-frame{min-height:330px}.venue-list{padding:15px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
-.pin{rotate:none;transform:translate(-50%,-100%);transform-origin:center;border-radius:50%}
-.pin::after{content:"";position:absolute;bottom:-5px;width:8px;height:8px;rotate:45deg;background:var(--accent);border-right:2px solid white;border-bottom:2px solid white}
-.pin span{rotate:none}
 .directions{margin:0 6px 6px 0}
 
 body{padding-bottom:calc(68px + env(safe-area-inset-bottom))}
@@ -90,3 +85,14 @@ body{padding-bottom:calc(68px + env(safe-area-inset-bottom))}
 .reservation-form input,.reservation-form select{font:inherit;font-size:16px;min-width:0;min-height:44px;width:100%;padding:8px;border:1px solid var(--line);border-radius:6px;color:var(--ink);background:var(--paper)}
 .reservation-form button{background:var(--accent);color:white}
 #reservation-status,#reservation-empty{font-size:14px;color:var(--muted)}
+
+
+.pin{transform:translate(-50%,-100%);z-index:1;width:34px;height:34px;display:grid;place-items:center;padding:0;border:0;background:transparent;touch-action:manipulation}
+.pin-heart{display:grid;place-items:center;width:26px;height:26px;border:2px solid #fff8ed;border-radius:50%;background:#a64761;color:#fff8ed;box-shadow:0 1px 5px #44283155;font:15px/1 Georgia,serif}
+.pin::after{content:"";position:absolute;bottom:2px;z-index:-1;width:8px;height:8px;rotate:45deg;background:#a64761;border-bottom:1px solid #fff8ed;border-right:1px solid #fff8ed}
+.pin-label{position:absolute;top:50%;translate:0 -50%;display:block;width:max-content;padding:3px 5px;border:1px solid #e6d0c5;border-radius:5px;background:#fffaf3;color:#52313b;box-shadow:0 1px 4px #44283122;font-size:10px;font-weight:700;line-height:1.2;white-space:nowrap}
+.pin[data-label-side="right"] .pin-label{left:calc(100% + 1px)}
+.pin[data-label-side="left"] .pin-label{right:calc(100% + 1px)}
+.pin.label-overlaps .pin-label{visibility:hidden}
+.pin:hover,.pin:focus-visible{z-index:2}
+.pin:hover .pin-label,.pin:focus-visible .pin-label{visibility:visible}
