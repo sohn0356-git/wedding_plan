@@ -21,11 +21,11 @@
       ],
       "pricing": {
         "currency": "KRW",
-        "hallRental": 10000000,
-        "mealPerGuest": 100000,
+        "hallRental": 8500000,
+        "mealPerGuest": 88000,
         "minimumGuests": 200,
-        "sourceUrl": "https://www.hotelamanti.com/view/viewLink.do?page=mobile/KOR/banquet/price",
-        "conditions": "호텔 공개 정가. 보증 200명은 클린폼 공개 자료 기준."
+        "sourceUrl": "https://cleankr.com/wedding-venue/seoul-mapogu",
+        "conditions": "2026-11-09 비교표; 2028년 1월 실제 계약가 미확정."
       },
       "eventDateTime": "2027-05-15T12:30:00+09:00",
       "isExample": true,
@@ -38,7 +38,7 @@
         "hall": null
       },
       "ratingsVerification": "항목별 실제 이용객 평점 및 표본 수 미확인",
-      "verificationStatus": "기존 정보 출처 개별 대조 미완료"
+      "verificationStatus": "2026-12-05 공개 가격 자료 대조; 기존 주소·좌표·사진·홈페이지 개별 검증 미완료"
     },
     {
       "id": "k-turtle",
@@ -62,9 +62,9 @@
         "currency": "KRW",
         "hallRental": 7900000,
         "mealPerGuest": 79000,
-        "minimumGuests": 200,
-        "sourceUrl": "https://www.weddingulsan-expo.co.kr/2026/09/23/마포구-웨딩홀-가격/",
-        "conditions": "다이렉트 공개 견적을 인용한 비교 자료 기준."
+        "minimumGuests": 150,
+        "sourceUrl": "https://cleankr.com/wedding-venue/seoul-mapogu",
+        "conditions": "2026-11-09 비교표; 2028년 1월 실제 계약가 미확정."
       },
       "eventDateTime": null,
       "isExample": false,
@@ -77,7 +77,7 @@
         "hall": null
       },
       "ratingsVerification": "항목별 실제 이용객 평점 및 표본 수 미확인",
-      "verificationStatus": "기존 정보 출처 개별 대조 미완료"
+      "verificationStatus": "2026-12-05 공개 가격 자료 대조; 기존 주소·좌표·사진·홈페이지 개별 검증 미완료"
     },
     {
       "id": "seoul-wedding-tower",
@@ -103,7 +103,7 @@
         "mealPerGuest": 110000,
         "minimumGuests": 200,
         "sourceUrl": "https://www.iwedding.co.kr/event/detail/50185",
-        "conditions": "아이웨딩 공개 정상가. 200명은 잔여타임 행사 조건이며 생화장식 포함, 음주류 별도."
+        "conditions": "2026-10~12 행사 정상가, 보증 200명은 행사 조건, 생화 포함·음주류 별도; 2028년 1월 실제 계약가 미확정."
       },
       "eventDateTime": null,
       "isExample": false,
@@ -116,7 +116,7 @@
         "hall": null
       },
       "ratingsVerification": "항목별 실제 이용객 평점 및 표본 수 미확인",
-      "verificationStatus": "기존 정보 출처 개별 대조 미완료"
+      "verificationStatus": "2026-12-05 공개 가격 자료 대조; 기존 주소·좌표·사진·홈페이지 개별 검증 미완료"
     },
     {
       "id": "dmc-tower",
@@ -138,20 +138,11 @@
       ],
       "pricing": {
         "currency": "KRW",
-        "hallRental": [
-          1800000,
-          12000000
-        ],
-        "mealPerGuest": [
-          56000,
-          86000
-        ],
-        "minimumGuests": [
-          150,
-          250
-        ],
-        "sourceUrl": "https://jinzzawedding.com/blog/hall-cost-dmc-wedding-20261118",
-        "conditions": "참가격 공시 재정리. 라피네 150명, 그랜드볼룸·펠리체 250명. 음주류 포함."
+        "hallRental": 5500000,
+        "mealPerGuest": 88000,
+        "minimumGuests": 150,
+        "sourceUrl": "https://cleankr.com/wedding-venue/seoul-mapogu",
+        "conditions": "2026-11-09 비교표; 2028년 1월 실제 계약가 미확정."
       },
       "eventDateTime": null,
       "isExample": false,
@@ -164,7 +155,7 @@
         "hall": null
       },
       "ratingsVerification": "항목별 실제 이용객 평점 및 표본 수 미확인",
-      "verificationStatus": "기존 정보 출처 개별 대조 미완료"
+      "verificationStatus": "2026-12-05 공개 가격 자료 대조; 기존 주소·좌표·사진·홈페이지 개별 검증 미완료"
     },
     {
       "id": "withus-yeongdeungpo",
@@ -189,8 +180,8 @@
         "hallRental": 13000000,
         "mealPerGuest": 96000,
         "minimumGuests": 250,
-        "sourceUrl": "https://smartwedding-besthall.com/withus",
-        "conditions": "스마트웨딩 공개 시작가. 생화 포함. 보증 250명은 별도 웨딩 플랫폼 비교 자료 기준."
+        "sourceUrl": "https://audi-design.co.kr/wedding/region/seoul/yeongdeungpo",
+        "conditions": "플랫폼 비교표; 2028년 1월 실제 계약가 미확정."
       },
       "eventDateTime": null,
       "isExample": false,
@@ -203,7 +194,7 @@
         "hall": null
       },
       "ratingsVerification": "항목별 실제 이용객 평점 및 표본 수 미확인",
-      "verificationStatus": "기존 정보 출처 개별 대조 미완료"
+      "verificationStatus": "2026-12-05 공개 가격 자료 대조; 기존 주소·좌표·사진·홈페이지 개별 검증 미완료"
     },
     {
       "id": "the-convention-jamsil",
@@ -225,20 +216,11 @@
       ],
       "pricing": {
         "currency": "KRW",
-        "hallRental": [
-          1900000,
-          9500000
-        ],
-        "mealPerGuest": [
-          48000,
-          94000
-        ],
-        "minimumGuests": [
-          200,
-          300
-        ],
-        "sourceUrl": "https://jinzzawedding.com/blog/hall-cost-the-convention-jamsil-20261118",
-        "conditions": "참가격 공시 재정리. 홀과 시간대에 따라 달라지며 대관료 범위는 장식비 포함."
+        "hallRental": 7600000,
+        "mealPerGuest": 48000,
+        "minimumGuests": 200,
+        "sourceUrl": "https://wedfairday.com/wedding-hall/seoul/songpa/",
+        "conditions": "참가격 재게시 최저가, 장식비 별도 확인; 2028년 1월 실제 계약가 미확정."
       },
       "eventDateTime": null,
       "isExample": false,
@@ -251,7 +233,7 @@
         "hall": null
       },
       "ratingsVerification": "항목별 실제 이용객 평점 및 표본 수 미확인",
-      "verificationStatus": "기존 정보 출처 개별 대조 미완료"
+      "verificationStatus": "2026-12-05 공개 가격 자료 대조; 기존 주소·좌표·사진·홈페이지 개별 검증 미완료"
     },
     {
       "id": "botanic-park",
@@ -274,16 +256,19 @@
       "pricing": {
         "currency": "KRW",
         "hallRental": [
-          7000000,
-          8600000
+          5500000,
+          7900000
         ],
         "mealPerGuest": [
-          82000,
-          91000
+          72000,
+          86000
         ],
-        "minimumGuests": 250,
-        "sourceUrl": "https://appskr.com/wedding-subway/botanikpakeuweding-4c53",
-        "conditions": "웨딩 플랫폼 공개 견적을 모은 비교 자료 기준."
+        "minimumGuests": [
+          200,
+          250
+        ],
+        "sourceUrl": "https://wedfairday.com/wedding-hall/hall/38391/",
+        "conditions": "2026-06-19 참가격 재게시, 장식 포함, 성수기 250명; 2028년 1월 실제 계약가 미확정."
       },
       "eventDateTime": null,
       "isExample": false,
@@ -296,7 +281,7 @@
         "hall": null
       },
       "ratingsVerification": "항목별 실제 이용객 평점 및 표본 수 미확인",
-      "verificationStatus": "기존 정보 출처 개별 대조 미완료"
+      "verificationStatus": "2026-12-05 공개 가격 자료 대조; 기존 주소·좌표·사진·홈페이지 개별 검증 미완료"
     },
     {
       "id": "chapel-nonhyeon",
@@ -331,7 +316,7 @@
           300
         ],
         "sourceUrl": "https://www.weddingnote.co.kr/halls/seoul/deochaepeuraetnonhyeon",
-        "conditions": "참가격 라포레홀 기준. 음주류 1인 11,000원 별도."
+        "conditions": "라포레홀 참가격 재게시, 음주류 11000원 별도; 2028년 1월 실제 계약가 미확정."
       },
       "eventDateTime": null,
       "isExample": false,
@@ -344,7 +329,7 @@
         "hall": null
       },
       "ratingsVerification": "항목별 실제 이용객 평점 및 표본 수 미확인",
-      "verificationStatus": "기존 정보 출처 개별 대조 미완료"
+      "verificationStatus": "2026-12-05 공개 가격 자료 대조; 기존 주소·좌표·사진·홈페이지 개별 검증 미완료"
     },
     {
       "id": "chapel-cheongdam",
@@ -379,7 +364,7 @@
           300
         ],
         "sourceUrl": "https://www.weddingnote.co.kr/halls/seoul/deochaepeuraetcheongdam",
-        "conditions": "참가격 공시 기준. 음주류 1인 11,000원 별도."
+        "conditions": "참가격 재게시, 음주류 11000원 별도; 2028년 1월 실제 계약가 미확정."
       },
       "eventDateTime": null,
       "isExample": false,
@@ -392,7 +377,7 @@
         "hall": null
       },
       "ratingsVerification": "항목별 실제 이용객 평점 및 표본 수 미확인",
-      "verificationStatus": "기존 정보 출처 개별 대조 미완료"
+      "verificationStatus": "2026-12-05 공개 가격 자료 대조; 기존 주소·좌표·사진·홈페이지 개별 검증 미완료"
     },
     {
       "id": "apelgamo-gongdeok",
@@ -414,17 +399,11 @@
       ],
       "pricing": {
         "currency": "KRW",
-        "hallRental": [
-          2420000,
-          9020000
-        ],
-        "mealPerGuest": [
-          58300,
-          89100
-        ],
-        "minimumGuests": 150,
-        "sourceUrl": "https://wedfairday.com/wedding-hall/hall/38400/",
-        "conditions": "참가격 마리에홀·라로브홀 공시 범위. 음주류 1인 8,800원 별도, 장식비 미공개."
+        "hallRental": 10000000,
+        "mealPerGuest": 100000,
+        "minimumGuests": 250,
+        "sourceUrl": "https://cleankr.com/wedding-venue/seoul-mapogu",
+        "conditions": "2026-11-09 플랫폼 비교표; 참가격 최저 조건은 242만원/58300원/150명으로 차이 있음; 2028년 1월 실제 계약가 미확정."
       },
       "eventDateTime": null,
       "isExample": false,
@@ -437,7 +416,7 @@
         "hall": null
       },
       "ratingsVerification": "항목별 실제 이용객 평점 및 표본 수 미확인",
-      "verificationStatus": "기존 정보 출처 개별 대조 미완료"
+      "verificationStatus": "2026-12-05 공개 가격 자료 대조; 기존 주소·좌표·사진·홈페이지 개별 검증 미완료"
     },
     {
       "id": "el-tower",
@@ -469,7 +448,7 @@
           250
         ],
         "sourceUrl": "https://audi-design.co.kr/wedding/halls/4b0f9280",
-        "conditions": "아이웨딩·다이렉트·웨딩북 공개 조건 비교."
+        "conditions": "플랫폼별 견적 범위, 동일 조건 아님; 2028년 1월 실제 계약가 미확정."
       },
       "eventDateTime": null,
       "isExample": false,
@@ -482,7 +461,7 @@
         "hall": null
       },
       "ratingsVerification": "항목별 실제 이용객 평점 및 표본 수 미확인",
-      "verificationStatus": "기존 정보 출처 개별 대조 미완료"
+      "verificationStatus": "2026-12-05 공개 가격 자료 대조; 기존 주소·좌표·사진·홈페이지 개별 검증 미완료"
     },
     {
       "id": "l65-convention",
@@ -510,8 +489,8 @@
         ],
         "mealPerGuest": 119000,
         "minimumGuests": 250,
-        "sourceUrl": "https://cleankr.com/wedding-venue/l65hotelwedingkeonbensyeon-07c2",
-        "conditions": "공개 견적 비교. 호텔 공개 정가표에는 소인 55,000원, 맥주·소주·음료 1인 8,000원, 꽃장식 770만원이 별도로 표시됨. 지정 필수 항목은 상담 시 확인."
+        "sourceUrl": "https://audi-design.co.kr/wedding/halls/07c2c878",
+        "conditions": "플랫폼별 견적, 필수 추가 비용 확인; 2028년 1월 실제 계약가 미확정."
       },
       "eventDateTime": null,
       "isExample": false,
@@ -524,7 +503,7 @@
         "hall": null
       },
       "ratingsVerification": "항목별 실제 이용객 평점 및 표본 수 미확인",
-      "verificationStatus": "기존 정보 출처 개별 대조 미완료"
+      "verificationStatus": "2026-12-05 공개 가격 자료 대조; 기존 주소·좌표·사진·홈페이지 개별 검증 미완료"
     },
     {
       "id": "grandhill-convention",
@@ -556,7 +535,7 @@
         ],
         "minimumGuests": 250,
         "sourceUrl": "https://cleankr.com/wedding-venue/geuraendeuhilkeonbensyeon-993e",
-        "conditions": "웨딩 플랫폼 공개 견적 기준. 일부 2027년 1~4월 잔여타임 행사는 200명부터."
+        "conditions": "2026-10-19 플랫폼 수집 범위; 2028년 1월 실제 계약가 미확정."
       },
       "eventDateTime": null,
       "isExample": false,
@@ -569,7 +548,7 @@
         "hall": null
       },
       "ratingsVerification": "항목별 실제 이용객 평점 및 표본 수 미확인",
-      "verificationStatus": "기존 정보 출처 개별 대조 미완료"
+      "verificationStatus": "2026-12-05 공개 가격 자료 대조; 기존 주소·좌표·사진·홈페이지 개별 검증 미완료"
     },
     {
       "id": "g-tower",
@@ -591,17 +570,14 @@
       ],
       "pricing": {
         "currency": "KRW",
-        "hallRental": [
-          4000000,
-          12500000
+        "hallRental": 25000000,
+        "mealPerGuest": 130000,
+        "minimumGuests": [
+          200,
+          300
         ],
-        "mealPerGuest": [
-          92000,
-          102000
-        ],
-        "minimumGuests": 270,
-        "sourceUrl": "https://seoulsave.com/weddings/4c00fc0227f3bc09",
-        "conditions": "2026년 11월 정리된 개별 견적 두 건의 범위. 다른 공개 채널의 정가와 차이가 큼."
+        "sourceUrl": "https://choicehalls.com/gtowerconvention/",
+        "conditions": "공개 안내, 홀 사용료 및 필수 생화 합계; 2028년 1월 실제 계약가 미확정."
       },
       "eventDateTime": null,
       "isExample": false,
@@ -614,7 +590,7 @@
         "hall": null
       },
       "ratingsVerification": "항목별 실제 이용객 평점 및 표본 수 미확인",
-      "verificationStatus": "기존 정보 출처 개별 대조 미완료"
+      "verificationStatus": "2026-12-05 공개 가격 자료 대조; 기존 주소·좌표·사진·홈페이지 개별 검증 미완료"
     },
     {
       "id": "sangnok-art-hall",
@@ -636,17 +612,14 @@
       ],
       "pricing": {
         "currency": "KRW",
-        "hallRental": [
-          5000000,
-          10500000
-        ],
+        "hallRental": null,
         "mealPerGuest": [
           65000,
           105000
         ],
-        "minimumGuests": 200,
-        "sourceUrl": "https://www.weddingnote.co.kr/halls/seoul/sangrok-art-hall",
-        "conditions": "참가격 공시 기준. 생화장식 포함, 식음료 추가 5,500원 표기."
+        "minimumGuests": null,
+        "sourceUrl": "https://audi-design.co.kr/wedding/price-disclosure",
+        "conditions": "공시 최저 식대와 플랫폼 표기가 비교; 대관료·보증 미확인; 2028년 1월 실제 계약가 미확정."
       },
       "eventDateTime": null,
       "isExample": false,
@@ -659,7 +632,7 @@
         "hall": null
       },
       "ratingsVerification": "항목별 실제 이용객 평점 및 표본 수 미확인",
-      "verificationStatus": "기존 정보 출처 개별 대조 미완료"
+      "verificationStatus": "2026-12-05 공개 가격 자료 대조; 기존 주소·좌표·사진·홈페이지 개별 검증 미완료"
     },
     {
       "id": "dinoche-convention",
@@ -685,7 +658,7 @@
         "mealPerGuest": 80000,
         "minimumGuests": 200,
         "sourceUrl": "https://choicehalls.com/dinocheconvention/",
-        "conditions": "아트홀 공개 안내 기준. 음주류와 생화장식 포함, 연출료 별도 확인."
+        "conditions": "아트홀 공개 안내, 음주류·생화 포함, 연출료 필수; 2028년 1월 실제 계약가 미확정."
       },
       "eventDateTime": null,
       "isExample": false,
@@ -698,7 +671,7 @@
         "hall": null
       },
       "ratingsVerification": "항목별 실제 이용객 평점 및 표본 수 미확인",
-      "verificationStatus": "기존 정보 출처 개별 대조 미완료"
+      "verificationStatus": "2026-12-05 공개 가격 자료 대조; 기존 주소·좌표·사진·홈페이지 개별 검증 미완료"
     },
     {
       "id": "les-noces-blanche",
@@ -723,8 +696,8 @@
         "hallRental": 3300000,
         "mealPerGuest": 55000,
         "minimumGuests": 200,
-        "sourceUrl": "https://choicehalls.com/lesnocesblanche/",
-        "conditions": "블랑쉬홀 공개 안내 기준. 음주류·생화장식·연출 포함. 다른 공개 조건은 150명부터."
+        "sourceUrl": "https://www.directwedding.co.kr/weddinghall/hall0178",
+        "conditions": "업체 제공 플랫폼 안내, 연출·꽃·음주류 포함; 2028년 1월 실제 계약가 미확정."
       },
       "eventDateTime": null,
       "isExample": false,
@@ -737,7 +710,7 @@
         "hall": null
       },
       "ratingsVerification": "항목별 실제 이용객 평점 및 표본 수 미확인",
-      "verificationStatus": "기존 정보 출처 개별 대조 미완료"
+      "verificationStatus": "2026-12-05 공개 가격 자료 대조; 기존 주소·좌표·사진·홈페이지 개별 검증 미완료"
     },
     {
       "id": "yeoyulri-yeouido",
