@@ -108,6 +108,23 @@ try {
   // The checklist can still be used for the current visit.
 }
 
+function trackReservationTimes(rows) {
+  let timer;
+  function update() {
+    clearTimeout(timer);
+    const now = Date.now();
+    let next = Infinity;
+    for (const { row, timestamp } of rows) {
+      row.classList.toggle('is-past', timestamp <= now);
+      if (timestamp > now) next = Math.min(next, timestamp);
+    }
+    if (Number.isFinite(next)) timer = setTimeout(update, Math.min(next - now, 2 ** 31 - 1));
+  }
+  document.addEventListener('visibilitychange', update);
+  window.addEventListener('pageshow', update);
+  update();
+}
+
 async function loadPlanner() {
   const progress = byId('todo-progress');
   const timelineStatus = byId('timeline-status');
@@ -146,13 +163,15 @@ async function loadPlanner() {
     updateProgress();
     const reservationItems = byId('reservation-items');
     const sortedReservations = [...reservations].sort((a, b) => new Date(a.when) - new Date(b.when));
-    for (const { name, when } of sortedReservations) {
+    const reservationRows = sortedReservations.map(({ name, when }) => {
       const row = element('li', null, 'reservation-row');
       const time = element('time', date.format(new Date(when)));
       time.dateTime = when;
       row.append(element('strong', name), time);
       reservationItems.append(row);
-    }
+      return { row, timestamp: Date.parse(when) };
+    });
+    if (reservationRows.length) trackReservationTimes(reservationRows);
     reservationItems.hidden = !sortedReservations.length;
     reservationStatus.hidden = Boolean(sortedReservations.length);
     reservationStatus.textContent = '등록된 방문 예약이 없어요.';

@@ -4,6 +4,7 @@ const shell = [
   './', './index.html', './style.css', './app.js', './manifest.webmanifest',
   './data/venues.json', './data/planner.json', './assets/icon-love-192.png', './assets/icon-love-512.png',
   './assets/icon-love-maskable.png',
+  './assets/tab-venues.png', './assets/tab-reservations.png', './assets/tab-todos.png', './assets/tab-timeline.png',
 ];
 
 const shellUrls = new Set(shell.map((path) => new URL(path, self.registration.scope).href));
