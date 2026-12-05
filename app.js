@@ -227,7 +227,7 @@ function showVenue(venue) {
     } else caption.textContent = photo.caption;
     body.append(caption);
   }
-  if (venue.isExample) body.append(element('p', '비용, 보증 인원, 일정은 예시입니다.'));
+  if (venue.isExample) body.append(element('p', '예식 일시는 예시입니다.'));
 
   const ratings = element('dl', null, 'venue-ratings');
   for (const [key, label] of [['parking', '주차'], ['meal', '식사'], ['hall', '홀']]) {
@@ -254,11 +254,15 @@ function showVenue(venue) {
   body.append(element('h2', '예식장 평가', 'rating-heading'), ratings);
 
   const pricing = venue.pricing ?? {};
+  const formatPrice = (value, format) => {
+    if (value == null) return null;
+    return Array.isArray(value) ? value.map(format).join(' ~ ') : format(value);
+  };
   const details = element('dl');
   const fields = [
-    ['홀 대관비', pricing.hallRental == null ? null : money.format(pricing.hallRental)],
-    ['1인 식대', pricing.mealPerGuest == null ? null : money.format(pricing.mealPerGuest)],
-    ['보증 인원', pricing.minimumGuests == null ? null : `${pricing.minimumGuests}명`],
+    ['홀 대관비', formatPrice(pricing.hallRental, money.format)],
+    ['1인 식대', formatPrice(pricing.mealPerGuest, money.format)],
+    ['보증 인원', formatPrice(pricing.minimumGuests, (guests) => `${guests}명`)],
     ['예식 일시', venue.eventDateTime ? date.format(new Date(venue.eventDateTime)) : null],
   ];
   for (const [label, value] of fields) {
@@ -267,8 +271,11 @@ function showVenue(venue) {
     details.append(field);
   }
   body.append(details);
+  if (pricing.conditions) {
+    body.append(element('p', `공개 참고가 · ${pricing.conditions} 실제 견적은 예식일과 계약 조건에 따라 달라집니다.`));
+  }
   if (venue.notes) body.append(element('p', venue.notes));
-  for (const [label, url] of [['네이버 지도에서 보기 ↗', venue.directionsUrl], ['호텔 웹사이트 ↗', venue.websiteUrl]]) {
+  for (const [label, url] of [['가격 출처 ↗', pricing.sourceUrl], ['네이버 지도에서 보기 ↗', venue.directionsUrl], ['호텔 웹사이트 ↗', venue.websiteUrl]]) {
     if (!url) continue;
     const link = element('a', label, 'directions');
     link.href = url;
