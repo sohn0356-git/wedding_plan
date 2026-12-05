@@ -1,4 +1,4 @@
-const revision = 'local-v16';
+const revision = 'local-v17';
 const cacheName = `wedding-note-${revision}`;
 const shell = [
   './', './index.html', './style.css', './app.js', './manifest.webmanifest',
