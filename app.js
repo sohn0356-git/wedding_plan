@@ -29,6 +29,85 @@ function element(tag, text, className) {
   return node;
 }
 
+const navigation = [...document.querySelectorAll('.bottom-nav a')];
+
+function showSection() {
+  const selected = navigation.find((link) => link.hash === location.hash) ?? navigation[0];
+  for (const link of navigation) {
+    const active = link === selected;
+    byId(link.hash.slice(1)).hidden = !active;
+    if (active) link.setAttribute('aria-current', 'page');
+    else link.removeAttribute('aria-current');
+  }
+  window.scrollTo({ top: 0, behavior: 'instant' });
+}
+
+window.addEventListener('hashchange', showSection);
+showSection();
+
+const checkStorageKey = 'wedding-note-checked-todos';
+const completed = new Set();
+try {
+  for (const id of JSON.parse(localStorage.getItem(checkStorageKey) ?? '[]')) completed.add(id);
+} catch {
+  // The checklist can still be used for the current visit.
+}
+
+async function loadPlanner() {
+  const progress = byId('todo-progress');
+  const timelineStatus = byId('timeline-status');
+  try {
+    const response = await fetch('./data/planner.json');
+    if (!response.ok) throw new Error(`Planner data HTTP ${response.status}`);
+    const { todos, timeline } = await response.json();
+    const updateProgress = () => {
+      const checked = todos.filter(({ id }) => completed.has(id)).length;
+      progress.textContent = todos.length ? `${todos.length}개 중 ${checked}개 완료` : '등록된 할 일이 없어요.';
+    };
+    for (const { id, title, description } of todos) {
+      const row = element('li');
+      const label = element('label', null, 'todo-row');
+      const checkbox = element('input');
+      checkbox.type = 'checkbox';
+      checkbox.checked = completed.has(id);
+      checkbox.addEventListener('change', () => {
+        if (checkbox.checked) completed.add(id);
+        else completed.delete(id);
+        updateProgress();
+        try {
+          localStorage.setItem(checkStorageKey, JSON.stringify([...completed]));
+        } catch {
+          progress.textContent += ' · 이번 방문에서만 유지돼요.';
+        }
+      });
+      const copy = element('span');
+      copy.append(element('strong', title));
+      if (description) copy.append(element('small', description));
+      label.append(checkbox, copy);
+      row.append(label);
+      byId('todo-items').append(row);
+    }
+    updateProgress();
+    for (const { period, title, description } of timeline) {
+      const row = element('li');
+      row.append(element('span', period, 'timeline-period'), element('h3', title));
+      if (description) row.append(element('p', description));
+      byId('timeline-items').append(row);
+    }
+    if (!timeline.length) {
+      timelineStatus.textContent = '등록된 일정이 없어요.';
+      timelineStatus.hidden = false;
+    }
+  } catch (error) {
+    console.error(error);
+    progress.textContent = '할 일을 불러올 수 없어요.';
+    timelineStatus.textContent = '일정을 불러올 수 없어요.';
+    timelineStatus.hidden = false;
+  }
+}
+
+loadPlanner();
+
 function photoImage(photo, className) {
   const image = element('img', null, className);
   image.src = photo.src;
@@ -199,7 +278,11 @@ function fitVenues() {
 
 byId('zoom-in').addEventListener('click', () => setZoom(zoom + 1));
 byId('zoom-out').addEventListener('click', () => setZoom(zoom - 1));
-new ResizeObserver(renderMap).observe(map);
+new ResizeObserver(() => {
+  if (!map.clientWidth) return;
+  if (center) renderMap();
+  else fitVenues();
+}).observe(map);
 
 let drag;
 map.addEventListener('pointerdown', (event) => {
@@ -253,8 +336,8 @@ try {
   const { venues } = await response.json();
   for (const venue of venues) addVenue(venue);
   byId('count').textContent = `${venues.length}곳`;
-  if (markers.length) fitVenues();
-  else mapMessage.textContent = '지도에 표시할 예식장이 없어요';
+  if (markers.length && map.clientWidth) fitVenues();
+  if (!markers.length) mapMessage.textContent = '지도에 표시할 예식장이 없어요';
 } catch (error) {
   console.error(error);
   byId('load-error').hidden = false;

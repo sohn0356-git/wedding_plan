@@ -58,3 +58,26 @@ dt{font-size:12px;color:var(--muted)}dd{margin:6px 0 0;font-size:14px;font-weigh
 .pin::after{content:"";position:absolute;bottom:-5px;width:8px;height:8px;rotate:45deg;background:var(--accent);border-right:2px solid white;border-bottom:2px solid white}
 .pin span{rotate:none}
 .directions{margin:0 6px 6px 0}
+
+body{padding-bottom:calc(68px + env(safe-area-inset-bottom))}
+.bottom-nav{position:fixed;z-index:5;inset:auto 0 0;display:flex;justify-content:center;background:var(--white);border-top:1px solid var(--line);padding:5px 12px calc(5px + env(safe-area-inset-bottom))}
+.bottom-nav a{display:grid;place-content:center;justify-items:center;gap:3px;flex:1;max-width:160px;min-height:52px;border-radius:8px;text-decoration:none;font-size:12px;color:var(--muted)}
+.bottom-nav a span{font:23px/1 Georgia,serif}
+.bottom-nav a[aria-current]{color:var(--accent);font-weight:700;background:#ecefe4}
+.planner{max-width:700px;margin:auto;padding:46px 0 48px}
+.todo-items,.timeline-items{list-style:none;margin:0;padding:0}
+.todo-items{border:1px solid var(--line);border-radius:10px;background:var(--white)}
+.todo-items li+li{border-top:1px solid var(--line)}
+.todo-row{display:flex;align-items:center;gap:14px;padding:14px 16px;min-height:57px;cursor:pointer}
+.todo-row input{width:21px;height:21px;margin:0;flex:none;accent-color:var(--accent)}
+.todo-row strong,.todo-row small{display:block}
+.todo-row strong{font-size:15px}
+.todo-row small,.timeline-items p{margin:5px 0 0;color:var(--muted);font-size:13px;line-height:1.65}
+.todo-row input:checked+span strong{text-decoration:line-through;color:var(--muted)}
+.timeline-items{margin-left:6px;border-left:1px solid var(--line)}
+.timeline-items li{position:relative;padding:0 0 24px 20px}
+.timeline-items li:last-child{padding-bottom:0}
+.timeline-items li::before{content:"";position:absolute;top:4px;left:-5px;width:9px;height:9px;border-radius:50%;background:var(--accent)}
+.timeline-period{color:var(--accent);font-size:12px;font-weight:700}
+.timeline-items h3{font-size:16px;margin:5px 0 0}
+@media(max-width:720px){.planner{padding:28px 0 40px}}

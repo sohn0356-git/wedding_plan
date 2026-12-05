@@ -1,7 +1,7 @@
-const cacheName = 'wedding-note-v2';
+const cacheName = 'wedding-note-v3';
 const shell = [
   './', './index.html', './style.css', './app.js', './manifest.webmanifest',
-  './data/venues.json', './assets/icon-192.png', './assets/icon-512.png',
+  './data/venues.json', './data/planner.json', './assets/icon-192.png', './assets/icon-512.png',
   './assets/icon-maskable.png',
 ];
 

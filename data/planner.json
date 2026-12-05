@@ -1,0 +1,21 @@
+{
+  "version": 1,
+  "todos": [
+    { "id": "budget", "title": "예산과 예상 하객 수 정하기", "description": "가족과 상의하고 식장, 식대, 촬영에 쓸 예산을 나눠봐요." },
+    { "id": "venue-tour", "title": "예식장 투어 예약하기", "description": "희망 날짜, 보증 인원, 식대, 주차 조건을 물어봐요." },
+    { "id": "venue-booking", "title": "식장과 예식 시간 확정하기", "description": "계약금과 취소 조건, 추가 비용을 확인해요." },
+    { "id": "vendors", "title": "촬영·드레스·메이크업 예약하기" },
+    { "id": "guests", "title": "하객 명단 만들기" },
+    { "id": "invitations", "title": "청첩장 만들고 전달하기" },
+    { "id": "ceremony", "title": "식순과 당일 담당자 정하기" },
+    { "id": "final-count", "title": "최종 인원과 당일 일정 확인하기" }
+  ],
+  "timeline": [
+    { "period": "예식 12~9개월 전", "title": "예산 정리와 예식장 예약", "description": "희망 시기와 지역을 정하고 후보 식장을 방문해요." },
+    { "period": "예식 9~6개월 전", "title": "촬영·드레스·메이크업 준비", "description": "업체를 비교하고 촬영일과 드레스 피팅 일정을 잡아요." },
+    { "period": "예식 6~3개월 전", "title": "촬영과 하객 명단 정리", "description": "청첩장에 넣을 사진과 전달할 사람을 정리해요." },
+    { "period": "예식 3~1개월 전", "title": "청첩장 전달과 식순 준비", "description": "사회자와 축가를 부탁하고, 참석 여부를 확인해요." },
+    { "period": "예식 1주 전", "title": "최종 인원과 시간 확인", "description": "식장과 보증 인원을 확인하고 가족과 담당자에게 당일 일정을 공유해요." },
+    { "period": "예식 당일", "title": "예식 진행", "description": "식장 도착 시간, 준비물, 담당자 연락처를 확인해요." }
+  ]
+}

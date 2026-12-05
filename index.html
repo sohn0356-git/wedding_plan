@@ -38,7 +38,29 @@
         </aside>
       </div>
     </section>
+    <section id="todos" class="planner" aria-labelledby="todos-title" hidden>
+      <div class="section-heading">
+        <p class="eyebrow" lang="en">TO-DO LIST</p>
+        <h2 id="todos-title">할 일</h2>
+        <p id="todo-progress" role="status">할 일을 불러오는 중이에요.</p>
+      </div>
+      <ul id="todo-items" class="todo-items"></ul>
+    </section>
+    <section id="timeline" class="planner" aria-labelledby="timeline-title" hidden>
+      <div class="section-heading">
+        <p class="eyebrow" lang="en">TIMELINE</p>
+        <h2 id="timeline-title">타임라인</h2>
+        <p>예식일을 기준으로 정리한 준비 일정 예시예요.</p>
+      </div>
+      <ol id="timeline-items" class="timeline-items"></ol>
+      <p id="timeline-status" role="status" hidden></p>
+    </section>
   </main>
+  <nav class="bottom-nav" aria-label="결혼 준비 메뉴">
+    <a href="#venues" aria-current="page"><span aria-hidden="true">♡</span>예식장</a>
+    <a href="#todos"><span aria-hidden="true">✓</span>할 일</a>
+    <a href="#timeline"><span aria-hidden="true">◷</span>타임라인</a>
+  </nav>
   <footer><span aria-hidden="true">♡</span> 우리의 결혼 준비</footer>
   <dialog id="detail" aria-labelledby="detail-title">
     <button id="close-detail" class="close" type="button" aria-label="상세 정보 닫기" autofocus>×</button>
