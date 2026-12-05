@@ -141,13 +141,36 @@ function setupCalendar(reservations) {
   const monthTitle = new Intl.DateTimeFormat('ko-KR', { year: 'numeric', month: 'long', timeZone: 'UTC' });
   const today = seoulDay.format(Date.now());
   const selected = new Date(`${today.slice(0, 7)}-01T00:00:00Z`);
-  const rows = reservations.map(reservationRow);
+  const entries = reservations.map((booking) => ({
+    month: reservationRow(booking),
+    letter: reservationRow(booking),
+  }));
   const byDay = new Map();
-  for (const entry of rows) {
-    const key = seoulDay.format(entry.timestamp);
+  for (const entry of entries) {
+    const key = seoulDay.format(entry.month.timestamp);
     if (!byDay.has(key)) byDay.set(key, []);
-    byDay.get(key).push(entry.row);
+    byDay.get(key).push(entry);
   }
+
+  const letter = byId('calendar-letter');
+  const letterTitle = byId('calendar-letter-title');
+  const letterBookings = byId('calendar-letter-bookings');
+  const letterEmpty = byId('calendar-letter-empty');
+  const fullDay = new Intl.DateTimeFormat('ko-KR', { dateStyle: 'full', timeZone: 'UTC' });
+
+  function openLetter(key, bookings) {
+    letterTitle.textContent = fullDay.format(new Date(`${key}T00:00:00Z`));
+    letterBookings.replaceChildren(...bookings.map((entry) => entry.letter.row));
+    letterBookings.hidden = !bookings.length;
+    letterEmpty.hidden = Boolean(bookings.length);
+    letter.showModal();
+    letter.scrollTop = 0;
+  }
+
+  byId('calendar-letter-close').addEventListener('click', () => letter.close());
+  letter.addEventListener('click', (event) => {
+    if (event.target === letter) letter.close();
+  });
 
   function renderMonth() {
     const monthKey = selected.toISOString().slice(0, 7);
@@ -167,16 +190,21 @@ function setupCalendar(reservations) {
         const day = offset + column - firstWeekday + 1;
         if (day >= 1 && day <= days) {
           const key = `${monthKey}-${String(day).padStart(2, '0')}`;
-          const time = element('time', day, 'calendar-day');
-          time.dateTime = key;
-          if (key === today) time.setAttribute('aria-current', 'date');
-          const matches = byDay.get(key);
-          if (matches) {
-            time.classList.add('has-booking');
-            time.setAttribute('aria-label', `${day}일, 예약 ${matches.length}건`);
-            bookings.append(...matches);
+          const matches = byDay.get(key) ?? [];
+          const button = element('button', null, 'calendar-day');
+          button.type = 'button';
+          button.setAttribute('aria-haspopup', 'dialog');
+          button.setAttribute('aria-label', `${day}일, 예약 ${matches.length}건`);
+          if (key === today) button.setAttribute('aria-current', 'date');
+          if (matches.length) {
+            button.classList.add('has-booking');
+            bookings.append(...matches.map((entry) => entry.month.row));
           }
-          cell.append(time);
+          const time = element('time', day);
+          time.dateTime = key;
+          button.append(time);
+          button.addEventListener('click', () => openLetter(key, matches));
+          cell.append(button);
         }
         week.append(cell);
       }
@@ -196,7 +224,7 @@ function setupCalendar(reservations) {
   byId('calendar-month').hidden = false;
   byId('calendar-bookings-title').hidden = false;
   renderMonth();
-  return rows;
+  return entries.flatMap(({ month, letter: letterRow }) => [month, letterRow]);
 }
 
 async function loadPlanner() {
