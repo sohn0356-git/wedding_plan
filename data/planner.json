@@ -107,17 +107,17 @@
     {
       "name": "합정 웨딩시그니처",
       "when": "2026-12-05T18:00:00+09:00",
-      "kind": "visit"
+      "kind": "incognito"
     },
     {
       "name": "여의도 여율리",
       "when": "2026-12-19T16:00:00+09:00",
-      "kind": "visit"
+      "kind": "reservation"
     },
     {
       "name": "영등포 위더스",
       "when": "2026-12-19T18:00:00+09:00",
-      "kind": "visit"
+      "kind": "reservation"
     },
     {
       "name": "신촌 케이터틀",
