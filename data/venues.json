@@ -377,49 +377,6 @@
       }
     },
     {
-      "id": "apelgamo-gwanghwamun",
-      "name": "아펠가모 광화문",
-      "hall": null,
-      "area": "서울 종로구 · 광화문",
-      "address": "서울 종로구 종로1길 50",
-      "location": {
-        "lat": 37.57458634,
-        "lng": 126.97902927
-      },
-      "photos": [
-        {
-          "src": "https://seoul.koreawed.kr/uploads/halls/cmul3xeyb009hs6kw6ky57lt1-1792050748519.png",
-          "alt": "아펠가모 광화문 예식장 사진",
-          "caption": "사진 출처 · 코리아웨드",
-          "sourceUrl": "https://seoul.koreawed.kr/wedding-halls#hall-%EC%95%84%ED%8E%A0%EA%B0%80%EB%AA%A8-%EA%B4%91%ED%99%94%EB%AC%B8"
-        }
-      ],
-      "pricing": {
-        "currency": "KRW",
-        "hallRental": [
-          3960000,
-          9020000
-        ],
-        "mealPerGuest": [
-          63800,
-          96800
-        ],
-        "minimumGuests": 200,
-        "sourceUrl": "https://wedfairday.com/wedding-hall/hall/38425/",
-        "conditions": "참가격 공시 재정리. 기본 200명과 300명 구성에 따라 식대가 다름."
-      },
-      "eventDateTime": null,
-      "isExample": false,
-      "directionsUrl": "https://place.map.kakao.com/20000428",
-      "websiteUrl": "http://www.apelgamo.com",
-      "notes": null,
-      "ratings": {
-        "parking": 7,
-        "meal": 9,
-        "hall": 9
-      }
-    },
-    {
       "id": "apelgamo-gongdeok",
       "name": "아펠가모 공덕",
       "hall": null,
