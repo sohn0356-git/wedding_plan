@@ -349,7 +349,9 @@ function showVenue(venue) {
     field.append(element('dt', label), value);
     ratings.append(field);
   }
-  body.append(element('h2', '예식장 평가', 'rating-heading'), ratings);
+  body.append(element('h2', '예식장 비교 평가', 'rating-heading'), ratings);
+  if (venue.ratingsVerification) body.append(element('p', venue.ratingsVerification, 'rating-heading'));
+  if (venue.ratingsSourceUrl) { const source = element('a', '평가 출처'); source.href = venue.ratingsSourceUrl; source.target = '_blank'; source.rel = 'noopener noreferrer'; body.append(source); }
 
   const pricing = venue.pricing ?? {};
   const formatPrice = (value, format) => {
