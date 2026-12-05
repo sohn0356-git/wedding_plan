@@ -1,4 +1,4 @@
-const revision = 'local-v13';
+const revision = 'local-v14';
 const cacheName = `wedding-note-${revision}`;
 const shell = [
   './', './index.html', './style.css', './app.js', './manifest.webmanifest',
@@ -38,6 +38,15 @@ self.addEventListener('fetch', (event) => {
     const isAppPage = request.mode === 'navigate' &&
       (url.pathname === new URL(self.registration.scope).pathname || url.pathname === indexUrl.pathname);
     const shellUrl = isAppPage ? indexUrl.href : url.href;
+    // Always refresh planner data online; retain offline fallback.
+    if (url.pathname.includes('/data/') && url.pathname.endsWith('.json')) {
+      try {
+        const response = await fetch(request, { cache: 'no-store' });
+        if (response.ok) { await cache.put(request, response.clone()); return response; }
+      } catch (error) { /* fall back to cached data */ }
+      const saved = await cache.match(request, { ignoreSearch: true });
+      if (saved) return saved;
+    }
     if (shellUrls.has(shellUrl)) {
       const saved = await cache.match(shellUrl);
       if (saved) return saved;
