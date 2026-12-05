@@ -546,6 +546,83 @@
         "https://www.weddingbook.com/review/572?reviewType=BLOG_REVIEW",
         "https://yozmwedding.co.kr/venue/?bmode=view&idx=18228195"
       ]
+    },
+    {
+      "id": "western-bennevis-yeongdeungpo",
+      "name": "웨스턴베니비스 영등포점",
+      "hall": "그랜드볼룸",
+      "area": "서울 영등포구 · 영등포구청역",
+      "address": "서울 영등포구 국회대로 558",
+      "location": null,
+      "photos": [
+        {
+          "src": "https://s3.ap-northeast-2.amazonaws.com/seoul-wbookapp-prd-resize/review/202511/20251116/447768ff-4b82-4520-ad0e-e75cbe8f37be.jpeg",
+          "alt": "그랜드볼룸 버진로드",
+          "caption": "그랜드볼룸 · 방문 후기",
+          "sourceUrl": "https://www.weddingbook.com/review/192765?reviewType=WEDDINGBOOK_REVIEW",
+          "fallbackSrc": "https://cdn.imweb.me/upload/S202402167472bfbca756f/c87cb14ed2122.png"
+        },
+        {
+          "src": "https://cdn.imweb.me/upload/S2025052214c4cccd1e0e4/aae6af1f32e63.png",
+          "alt": "신부대기실",
+          "caption": "신부대기실 · 공식 홈페이지",
+          "sourceUrl": "https://ydp.thebennevis.co.kr/"
+        },
+        {
+          "src": "https://cdn.imweb.me/upload/S2025052214c4cccd1e0e4/9dc8f2dc4d812.png",
+          "alt": "로비",
+          "caption": "로비 · 공식 홈페이지",
+          "sourceUrl": "https://ydp.thebennevis.co.kr/"
+        },
+        {
+          "src": "https://makemywedding.s3.ap-northeast-2.amazonaws.com/contructor/2023/05/25/4dbadea6-4dc8-4dcd-9c30-ff0aeb0134bf.jpeg",
+          "alt": "뷔페 연회장",
+          "caption": "뷔페 연회장",
+          "sourceUrl": "https://www.makemywedding-pc.co.kr/company/detail?no=1314"
+        }
+      ],
+      "pricing": {
+        "currency": "KRW",
+        "hallRental": 14300000,
+        "mealPerGuest": 132000,
+        "minimumGuests": [
+          250,
+          300
+        ],
+        "sourceUrl": "https://www.directwedding.co.kr/weddinghall/hall0403",
+        "conditions": "공개 플랫폼 정가. 2026-06-12 업체 공개 가격표는 식대 65000~103000원, 보증 200명, 장식비 별도 표기; 실제 2028년 견적 및 포함 항목 확인 필요."
+      },
+      "eventDateTime": null,
+      "isExample": false,
+      "directionsUrl": "https://map.naver.com/p/search/웨스턴베니비스%20영등포",
+      "websiteUrl": "https://ydp.thebennevis.co.kr/",
+      "notes": "영등포구청역 3번 출구 약 200m, 단독홀 90분, 외부 제휴 주차 2시간 무료. 착석 200~220석. 전체 지도 평점 4.1/5 (282건).",
+      "ratings": {
+        "parking": 7,
+        "meal": 8,
+        "hall": 9
+      },
+      "ratingsType": "provisional-ai-estimate",
+      "ratingsVerification": "공개 방문 후기와 시설 정보 기반 AI 비교 점수; 항목별 실제 평균 아님. 음식 평가 편차 있음.",
+      "ratingsSourceUrl": "https://www.weddingbook.com/review/169966?reviewType=WEDDINGBOOK_REVIEW",
+      "pros": [
+        "단독홀과 90분 간격",
+        "높은 층고와 생화, 샹들리에",
+        "뷔페 종류와 넓은 연회장에 긍정 후기",
+        "2·5호선 역세권"
+      ],
+      "cons": [
+        "외부 주차장 이동",
+        "착석 200~220석으로 보증인원보다 적음",
+        "높은 공개 정가 및 장식비 포함 여부 확인",
+        "음식 만족도 편차와 신도림점 혼동 가능성"
+      ],
+      "prosConsBasis": "웨딩북 개인 후기 2건 및 공개 시설 자료; 협찬 여부 미확인.",
+      "prosConsSources": [
+        "https://www.weddingbook.com/review/169966?reviewType=WEDDINGBOOK_REVIEW",
+        "https://www.weddingbook.com/review/170664?reviewType=WEDDINGBOOK_REVIEW"
+      ],
+      "verificationStatus": "검색에서 확인한 사진 URL 등록; 앱 로딩 및 정확한 좌표 미검증"
     }
   ]
 }
