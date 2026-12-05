@@ -29,7 +29,12 @@
       "isExample": true,
       "directionsUrl": "https://map.naver.com/p/search/아만티%20호텔%20서울",
       "websiteUrl": "https://www.hotelamanti.com/",
-      "notes": "방문 상담에서 희망 예식 시간, 보증 인원, 주차 지원과 식대에 포함된 항목을 확인하기."
+      "notes": "방문 상담에서 희망 예식 시간, 보증 인원, 주차 지원과 식대에 포함된 항목을 확인하기.",
+      "ratings": {
+        "parking": null,
+        "meal": null,
+        "hall": null
+      }
     },
     {
       "id": "k-turtle",
@@ -59,7 +64,12 @@
       "isExample": false,
       "directionsUrl": "https://place.map.kakao.com/25864365",
       "websiteUrl": "http://www.k-turtle.co.kr/",
-      "notes": null
+      "notes": null,
+      "ratings": {
+        "parking": null,
+        "meal": null,
+        "hall": null
+      }
     },
     {
       "id": "seoul-wedding-tower",
@@ -89,7 +99,12 @@
       "isExample": false,
       "directionsUrl": "https://place.map.kakao.com/1252201089",
       "websiteUrl": "http://blog.naver.com/swtower7",
-      "notes": null
+      "notes": null,
+      "ratings": {
+        "parking": null,
+        "meal": null,
+        "hall": null
+      }
     },
     {
       "id": "dmc-tower",
@@ -119,7 +134,12 @@
       "isExample": false,
       "directionsUrl": "https://place.map.kakao.com/18285577",
       "websiteUrl": "http://www.dmcwedding.co.kr",
-      "notes": null
+      "notes": null,
+      "ratings": {
+        "parking": null,
+        "meal": null,
+        "hall": null
+      }
     },
     {
       "id": "withus-yeongdeungpo",
@@ -149,7 +169,12 @@
       "isExample": false,
       "directionsUrl": "https://place.map.kakao.com/24250591",
       "websiteUrl": "http://www.withus.kr",
-      "notes": null
+      "notes": null,
+      "ratings": {
+        "parking": null,
+        "meal": null,
+        "hall": null
+      }
     },
     {
       "id": "the-convention-jamsil",
@@ -179,7 +204,12 @@
       "isExample": false,
       "directionsUrl": "https://place.map.kakao.com/17651361",
       "websiteUrl": "https://jamsil.theconvention.co.kr",
-      "notes": null
+      "notes": null,
+      "ratings": {
+        "parking": null,
+        "meal": null,
+        "hall": null
+      }
     },
     {
       "id": "botanic-park",
@@ -209,7 +239,12 @@
       "isExample": false,
       "directionsUrl": "https://place.map.kakao.com/1089036510",
       "websiteUrl": "https://botanicparkwedding.com/",
-      "notes": null
+      "notes": null,
+      "ratings": {
+        "parking": null,
+        "meal": null,
+        "hall": null
+      }
     },
     {
       "id": "chapel-nonhyeon",
@@ -239,7 +274,12 @@
       "isExample": false,
       "directionsUrl": "https://place.map.kakao.com/1992754829",
       "websiteUrl": "https://www.instagram.com/thechapel_official/",
-      "notes": null
+      "notes": null,
+      "ratings": {
+        "parking": null,
+        "meal": null,
+        "hall": null
+      }
     },
     {
       "id": "chapel-cheongdam",
@@ -269,7 +309,12 @@
       "isExample": false,
       "directionsUrl": "https://place.map.kakao.com/23182563",
       "websiteUrl": "https://thechapel.co.kr",
-      "notes": null
+      "notes": null,
+      "ratings": {
+        "parking": null,
+        "meal": null,
+        "hall": null
+      }
     },
     {
       "id": "apelgamo-gwanghwamun",
@@ -299,7 +344,12 @@
       "isExample": false,
       "directionsUrl": "https://place.map.kakao.com/20000428",
       "websiteUrl": "http://www.apelgamo.com",
-      "notes": null
+      "notes": null,
+      "ratings": {
+        "parking": null,
+        "meal": null,
+        "hall": null
+      }
     },
     {
       "id": "apelgamo-gongdeok",
@@ -329,7 +379,12 @@
       "isExample": false,
       "directionsUrl": "https://place.map.kakao.com/630786038",
       "websiteUrl": "http://www.apelgamo.com",
-      "notes": null
+      "notes": null,
+      "ratings": {
+        "parking": null,
+        "meal": null,
+        "hall": null
+      }
     },
     {
       "id": "el-tower",
@@ -359,7 +414,12 @@
       "isExample": false,
       "directionsUrl": "https://place.map.kakao.com/10660163",
       "websiteUrl": "https://eltower.co.kr",
-      "notes": null
+      "notes": null,
+      "ratings": {
+        "parking": null,
+        "meal": null,
+        "hall": null
+      }
     },
     {
       "id": "l65-convention",
@@ -389,7 +449,12 @@
       "isExample": false,
       "directionsUrl": "https://place.map.kakao.com/1274388923",
       "websiteUrl": "http://www.l65hotelwedding.co.kr",
-      "notes": null
+      "notes": null,
+      "ratings": {
+        "parking": null,
+        "meal": null,
+        "hall": null
+      }
     },
     {
       "id": "grandhill-convention",
@@ -419,7 +484,12 @@
       "isExample": false,
       "directionsUrl": "https://place.map.kakao.com/1948333104",
       "websiteUrl": "https://www.grandhill.co.kr",
-      "notes": null
+      "notes": null,
+      "ratings": {
+        "parking": null,
+        "meal": null,
+        "hall": null
+      }
     },
     {
       "id": "g-tower",
@@ -449,7 +519,12 @@
       "isExample": false,
       "directionsUrl": "https://place.map.kakao.com/197749949",
       "websiteUrl": "https://www.g-towerconvention.kr",
-      "notes": null
+      "notes": null,
+      "ratings": {
+        "parking": null,
+        "meal": null,
+        "hall": null
+      }
     },
     {
       "id": "sangnok-art-hall",
@@ -479,7 +554,12 @@
       "isExample": false,
       "directionsUrl": "https://place.map.kakao.com/2009675378",
       "websiteUrl": "http://srwedding.co.kr/",
-      "notes": null
+      "notes": null,
+      "ratings": {
+        "parking": null,
+        "meal": null,
+        "hall": null
+      }
     }
   ]
 }

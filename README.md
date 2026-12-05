@@ -45,3 +45,7 @@ OpenStreetMap 배경 지도에 예식장 핀을 표시합니다. 정적 호스�
 ## 식장 방문 예약
 
 [data/planner.json](data/planner.json)의 `reservations`에 식장 이름(`name`)과 시간대를 포함한 ISO 8601 방문 일시(`when`)를 입력하면 예약 탭에 날짜순으로 표시됩니다.
+
+### 예식장 평가
+
+각 식장의 `ratings.parking`(주차), `ratings.meal`(식사), `ratings.hall`(홀)에 0~10 사이 숫자를 넣으면 상세 페이지에 표시합니다. `null`은 미평가로 표시합니다.

@@ -68,6 +68,12 @@
       <ol id="reservation-items" class="todo-items" hidden></ol>
       <p id="reservation-status" role="status">예약 목록을 불러오는 중이에요.</p>
     </section>
+    <section id="detail" class="venue-detail" aria-label="예식장 상세 정보" hidden>
+      <a class="venue-back" href="./#venues">← 예식장 목록</a>
+      <div id="detail-content" class="detail-content">
+        <p id="detail-status" role="status">예식장 정보를 불러오는 중이에요.</p>
+      </div>
+    </section>
   </main>
   <nav class="bottom-nav" aria-label="결혼 준비 메뉴">
     <a href="#venues" aria-current="page"><span aria-hidden="true">♡</span>예식장</a>
@@ -76,9 +82,5 @@
     <a href="#timeline"><span aria-hidden="true">◷</span>타임라인</a>
   </nav>
   <footer><span aria-hidden="true">♡</span> 우리의 결혼 준비</footer>
-  <dialog id="detail" aria-labelledby="detail-title">
-    <button id="close-detail" class="close" type="button" aria-label="상세 정보 닫기" autofocus>×</button>
-    <div id="detail-content"></div>
-  </dialog>
 </body>
 </html>

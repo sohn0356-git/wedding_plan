@@ -3,7 +3,7 @@ const map = byId('map');
 const tiles = byId('tiles');
 const pins = byId('pins');
 const mapMessage = byId('map-message');
-const dialog = byId('detail');
+const selectedVenueId = new URLSearchParams(location.search).get('venue');
 const installButton = byId('install');
 let installPrompt;
 window.addEventListener('beforeinstallprompt', (event) => {
@@ -80,6 +80,13 @@ if ('serviceWorker' in navigator) setupAppUpdates().catch(console.error);
 const navigation = [...document.querySelectorAll('.bottom-nav a')];
 
 function showSection() {
+  if (selectedVenueId !== null) {
+    for (const link of navigation) byId(link.hash.slice(1)).hidden = true;
+    document.querySelector('.bottom-nav').hidden = true;
+    byId('detail').hidden = false;
+    document.body.classList.add('venue-page');
+    return;
+  }
   const selected = navigation.find((link) => link.hash === location.hash.split('?')[0]) ?? navigation[0];
   for (const link of navigation) {
     const active = link === selected;
@@ -168,7 +175,7 @@ async function loadPlanner() {
   }
 }
 
-loadPlanner();
+if (selectedVenueId === null) loadPlanner();
 
 function photoImage(photo, className) {
   const image = element('img', null, className);
@@ -186,7 +193,8 @@ function showVenue(venue) {
   if (photo) content.append(photoImage(photo, 'detail-photo'));
 
   const body = element('div', null, 'detail-body');
-  const title = element('h2', venue.name);
+  const title = element('h1', venue.name);
+  document.title = `${venue.name} · 우리의 결혼 준비`;
   title.id = 'detail-title';
   body.append(title, element('p', [venue.hall, venue.address].filter(Boolean).join(' · ')));
   if (photo?.caption) {
@@ -201,6 +209,16 @@ function showVenue(venue) {
     body.append(caption);
   }
   if (venue.isExample) body.append(element('p', '비용, 보증 인원, 일정은 예시입니다.'));
+
+  const ratings = element('dl', null, 'venue-ratings');
+  for (const [key, label] of [['parking', '주차'], ['meal', '식사'], ['hall', '홀']]) {
+    const score = venue.ratings?.[key];
+    const value = Number.isFinite(score) && score >= 0 && score <= 10 ? `${score} / 10` : '미평가';
+    const field = element('div');
+    field.append(element('dt', label), element('dd', value));
+    ratings.append(field);
+  }
+  body.append(element('h2', '예식장 평가', 'rating-heading'), ratings);
 
   const pricing = venue.pricing ?? {};
   const details = element('dl');
@@ -227,17 +245,15 @@ function showVenue(venue) {
   }
 
   content.append(body);
-  dialog.showModal();
-  dialog.scrollTop = 0;
 }
 
-byId('close-detail').addEventListener('click', () => dialog.close());
-dialog.addEventListener('click', (event) => {
-  if (event.target !== dialog) return;
-  const bounds = dialog.getBoundingClientRect();
-  if (event.clientX < bounds.left || event.clientX > bounds.right ||
-      event.clientY < bounds.top || event.clientY > bounds.bottom) dialog.close();
-});
+function venueLink(venue, className) {
+  const link = element('a', null, className);
+  link.href = `./?venue=${encodeURIComponent(venue.id)}`;
+  link.target = '_blank';
+  link.rel = 'noopener';
+  return link;
+}
 
 const tileSize = 256;
 const minZoom = 4;
@@ -377,7 +393,7 @@ new ResizeObserver(() => {
 
 let drag;
 map.addEventListener('pointerdown', (event) => {
-  if (!center || event.button !== 0 || event.target.closest('button')) return;
+  if (!center || event.button !== 0 || event.target.closest('a, button')) return;
   drag = { id: event.pointerId, x: event.clientX, y: event.clientY, center };
   map.setPointerCapture(event.pointerId);
 });
@@ -393,8 +409,7 @@ map.addEventListener('pointermove', (event) => {
 map.addEventListener('lostpointercapture', () => { drag = undefined; });
 
 function addVenue(venue) {
-  const card = element('button', null, 'venue-card');
-  card.type = 'button';
+  const card = venueLink(venue, 'venue-card');
   if (venue.photos?.[0]) {
     const thumbnail = photoImage(venue.photos[0]);
     thumbnail.alt = '';
@@ -405,12 +420,10 @@ function addVenue(venue) {
   const arrow = element('span', '↗');
   arrow.setAttribute('aria-hidden', 'true');
   card.append(text, arrow);
-  card.addEventListener('click', () => showVenue(venue));
   byId('venue-list').append(card);
 
   if (!venue.location) return;
-  const pin = element('button', null, 'pin');
-  pin.type = 'button';
+  const pin = venueLink(venue, 'pin');
   pin.setAttribute('aria-label', `${venue.name} 상세 정보`);
   pin.title = venue.name;
   const heart = element('span', '♥', 'pin-heart');
@@ -418,7 +431,6 @@ function addVenue(venue) {
   const label = element('span', venue.name, 'pin-label');
   label.setAttribute('aria-hidden', 'true');
   pin.append(heart, label);
-  pin.addEventListener('click', () => showVenue(venue));
   pins.append(pin);
   markers.push({ venue, pin, label });
 }
@@ -427,12 +439,22 @@ try {
   const response = await fetch('./data/venues.json');
   if (!response.ok) throw new Error(`Venue data HTTP ${response.status}`);
   const { venues } = await response.json();
-  for (const venue of venues) addVenue(venue);
-  byId('count').textContent = `${venues.length}곳`;
-  if (markers.length && map.clientWidth) fitVenues();
-  if (!markers.length) mapMessage.textContent = '지도에 표시할 예식장이 없어요';
+  if (selectedVenueId !== null) {
+    const selected = venues.find(({ id }) => id === selectedVenueId);
+    if (selected) showVenue(selected);
+    else byId('detail-status').textContent = '이 예식장을 찾을 수 없어요.';
+  } else {
+    for (const venue of venues) addVenue(venue);
+    byId('count').textContent = `${venues.length}곳`;
+    if (markers.length && map.clientWidth) fitVenues();
+    if (!markers.length) mapMessage.textContent = '지도에 표시할 예식장이 없어요';
+  }
 } catch (error) {
   console.error(error);
-  byId('load-error').hidden = false;
-  mapMessage.textContent = '예식장 위치를 불러올 수 없어요';
+  if (selectedVenueId !== null) {
+    byId('detail-status').textContent = '예식장 정보를 불러올 수 없어요.';
+  } else {
+    byId('load-error').hidden = false;
+    mapMessage.textContent = '예식장 위치를 불러올 수 없어요';
+  }
 }
