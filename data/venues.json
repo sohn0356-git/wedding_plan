@@ -32,6 +32,36 @@
       "notes": "방문 상담에서 희망 예식 시간, 보증 인원, 주차 지원과 식대에 포함된 항목을 확인하기."
     },
     {
+      "id": "k-turtle",
+      "name": "신촌 케이터틀",
+      "hall": null,
+      "area": "서울 마포구 · 신촌",
+      "address": "서울 마포구 백범로 23",
+      "location": {
+        "lat": 37.55260098,
+        "lng": 126.9377061
+      },
+      "photos": [
+        {
+          "src": "https://seoul.koreawed.kr/uploads/halls/cmul3xezd00ajs6kwekk9jpdo-1791886316673.png",
+          "alt": "케이터틀 웨딩홀",
+          "caption": "사진 출처 · 코리아웨드",
+          "sourceUrl": "https://seoul.koreawed.kr/wedding-halls#hall-%EC%BC%80%EC%9D%B4%ED%84%B0%ED%8B%80"
+        }
+      ],
+      "pricing": {
+        "currency": "KRW",
+        "hallRental": null,
+        "mealPerGuest": null,
+        "minimumGuests": null
+      },
+      "eventDateTime": null,
+      "isExample": false,
+      "directionsUrl": "https://place.map.kakao.com/25864365",
+      "websiteUrl": "http://www.k-turtle.co.kr/",
+      "notes": null
+    },
+    {
       "id": "seoul-wedding-tower",
       "name": "서울웨딩타워",
       "hall": null,

@@ -32,7 +32,7 @@ function element(tag, text, className) {
 const navigation = [...document.querySelectorAll('.bottom-nav a')];
 
 function showSection() {
-  const selected = navigation.find((link) => link.hash === location.hash) ?? navigation[0];
+  const selected = navigation.find((link) => link.hash === location.hash.split('?')[0]) ?? navigation[0];
   for (const link of navigation) {
     const active = link === selected;
     byId(link.hash.slice(1)).hidden = !active;
@@ -107,6 +107,85 @@ async function loadPlanner() {
 }
 
 loadPlanner();
+
+const reservationForm = byId('reservation-form');
+const reservationVenue = byId('reservation-venue');
+const reservationWhen = byId('reservation-when');
+const reservationStatus = byId('reservation-status');
+const reservationKey = 'wedding-note-reservations';
+const venuesById = new Map();
+let reservations = [];
+
+try {
+  reservations = JSON.parse(localStorage.getItem(reservationKey) ?? '[]');
+} catch {
+  // A new list can still be created.
+}
+
+function prefillReservation() {
+  const [section, query] = location.hash.split('?');
+  if (section !== '#reservations' || !query || !venuesById.size) return;
+  const params = new URLSearchParams(query);
+  const venue = params.get('venue');
+  if (venuesById.has(venue)) reservationVenue.value = venue;
+  reservationWhen.value = params.get('when') ?? '';
+  history.replaceState(history.state, '', '#reservations');
+}
+
+function saveReservations(next, message) {
+  try {
+    localStorage.setItem(reservationKey, JSON.stringify(next));
+  } catch {
+    reservationStatus.textContent = '이 브라우저에 예약을 저장할 수 없어요.';
+    return false;
+  }
+  reservations = next;
+  renderReservations();
+  reservationStatus.textContent = message;
+  return true;
+}
+
+function renderReservations() {
+  const list = byId('reservation-items');
+  list.replaceChildren();
+  list.hidden = !reservations.length;
+  byId('reservation-empty').hidden = Boolean(reservations.length);
+  const chronological = [...reservations].sort((a, b) => a.when.localeCompare(b.when));
+  for (const booking of chronological) {
+    const row = element('li', null, 'reservation-row');
+    const copy = element('div');
+    const title = element('strong', venuesById.get(booking.venue)?.name ?? booking.name);
+    const time = element('time', date.format(new Date(booking.when + '+09:00')));
+    time.dateTime = booking.when + '+09:00';
+    copy.append(title, time);
+    const remove = element('button', '삭제');
+    remove.type = 'button';
+    remove.setAttribute('aria-label', `${title.textContent} ${time.textContent} 예약 삭제`);
+    remove.addEventListener('click', () => {
+      if (saveReservations(reservations.filter((item) => item !== booking), '예약을 삭제했어요.')) {
+        reservationVenue.focus();
+      }
+    });
+    row.append(copy, remove);
+    list.append(row);
+  }
+}
+
+renderReservations();
+window.addEventListener('hashchange', prefillReservation);
+reservationForm.addEventListener('submit', (event) => {
+  event.preventDefault();
+  const venue = venuesById.get(reservationVenue.value);
+  const when = reservationWhen.value;
+  if (!venue || !when) return;
+  if (reservations.some((booking) => booking.venue === venue.id && booking.when === when)) {
+    reservationStatus.textContent = '이미 저장한 예약이에요.';
+    return;
+  }
+  if (saveReservations([...reservations, { venue: venue.id, name: venue.name, when }], '예약을 저장했어요.')) {
+    reservationForm.reset();
+  }
+});
 
 function photoImage(photo, className) {
   const image = element('img', null, className);
@@ -334,7 +413,14 @@ try {
   const response = await fetch('./data/venues.json');
   if (!response.ok) throw new Error(`Venue data HTTP ${response.status}`);
   const { venues } = await response.json();
-  for (const venue of venues) addVenue(venue);
+  for (const venue of venues) {
+    addVenue(venue);
+    venuesById.set(venue.id, venue);
+    const option = element('option', venue.name);
+    option.value = venue.id;
+    reservationVenue.append(option);
+  }
+  prefillReservation();
   byId('count').textContent = `${venues.length}곳`;
   if (markers.length && map.clientWidth) fitVenues();
   if (!markers.length) mapMessage.textContent = '지도에 표시할 예식장이 없어요';

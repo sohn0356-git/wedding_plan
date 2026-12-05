@@ -55,9 +55,25 @@
       <ol id="timeline-items" class="timeline-items"></ol>
       <p id="timeline-status" role="status" hidden></p>
     </section>
+    <section id="reservations" class="planner" aria-labelledby="reservations-title" hidden>
+      <div class="section-heading">
+        <p class="eyebrow" lang="en">RESERVATIONS</p>
+        <h2 id="reservations-title">예약</h2>
+        <p>식장 방문 일정을 이 브라우저에 저장해요. 시간은 한국 시간 기준이에요.</p>
+      </div>
+      <ul id="reservation-items" class="todo-items reservation-items" hidden></ul>
+      <p id="reservation-empty">저장한 예약이 없어요.</p>
+      <form id="reservation-form" class="reservation-form">
+        <label>식장 <select id="reservation-venue" required><option value="">식장을 선택해 주세요</option></select></label>
+        <label>일시 <input id="reservation-when" type="datetime-local" required></label>
+        <button type="submit">예약 저장</button>
+      </form>
+      <p id="reservation-status" role="status"></p>
+    </section>
   </main>
   <nav class="bottom-nav" aria-label="결혼 준비 메뉴">
     <a href="#venues" aria-current="page"><span aria-hidden="true">♡</span>예식장</a>
+    <a href="#reservations"><span aria-hidden="true">◇</span>예약</a>
     <a href="#todos"><span aria-hidden="true">✓</span>할 일</a>
     <a href="#timeline"><span aria-hidden="true">◷</span>타임라인</a>
   </nav>
