@@ -127,13 +127,13 @@ function trackReservationTimes(rows) {
   update();
 }
 
-function reservationRow({ name, when }) {
+function reservationRow({ name, when, kind }) {
   const timestamp = Date.parse(when);
   const row = element('li', null, 'reservation-row');
   const time = element('time', date.format(timestamp));
   time.dateTime = when;
-  row.append(element('strong', name), time);
-  return { row, timestamp };
+  row.append(element('strong', kind === 'visit' ? `방문 · ${name}` : kind === 'reservation' ? `예약 · ${name}` : name), time);
+  return { row, timestamp, kind };
 }
 
 function setupCalendar(reservations) {
@@ -194,7 +194,7 @@ function setupCalendar(reservations) {
           const button = element('button', null, 'calendar-day');
           button.type = 'button';
           button.setAttribute('aria-haspopup', 'dialog');
-          button.setAttribute('aria-label', `${day}일, 예약 ${matches.length}건`);
+          button.setAttribute('aria-label', `${day}일, 일정 ${matches.length}건`);
           if (key === today) button.setAttribute('aria-current', 'date');
           if (matches.length) {
             button.classList.add('has-booking');
@@ -203,6 +203,13 @@ function setupCalendar(reservations) {
           const time = element('time', day);
           time.dateTime = key;
           button.append(time);
+          if (matches.length) {
+            const kinds = [...new Set(matches.map(entry => entry.month.kind === 'visit' ? '방문' : entry.month.kind === 'reservation' ? '예약' : '일정'))];
+            const label = element('small', kinds.join('·'));
+            label.style.display = 'block';
+            label.style.fontSize = '10px';
+            button.append(label);
+          }
           button.addEventListener('click', () => openLetter(key, matches));
           cell.append(button);
         }
@@ -212,7 +219,7 @@ function setupCalendar(reservations) {
     }
     bookings.hidden = !bookings.childElementCount;
     status.hidden = !bookings.hidden;
-    status.textContent = '이달에는 예약 일정이 없어요.';
+    status.textContent = '이달에는 방문·예약 일정이 없어요.';
   }
 
   for (const [id, direction] of [['calendar-prev', -1], ['calendar-next', 1]]) {
