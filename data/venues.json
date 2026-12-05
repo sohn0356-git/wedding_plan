@@ -471,7 +471,32 @@
       "area": "서울 영등포구 · 여의도",
       "address": "서울 영등포구 은행로 30 중소기업중앙회",
       "location": null,
-      "photos": [],
+      "photos": [
+        {
+          "src": "https://www.thepartyum.com/img/sub/grand-more1-8.jpg",
+          "alt": "그랜드컨벤션홀",
+          "caption": "그랜드컨벤션홀 · 리뉴얼 전 공식 사진",
+          "sourceUrl": "https://www.thepartyum.com/sub/grand.html"
+        },
+        {
+          "src": "https://weddingcrowd.kr/data/hall/2406/thumb-5d8da4cd1dc733d2b73bcde719f32ba5_900x600.jpg",
+          "alt": "파티움홀 샹들리에",
+          "caption": "파티움홀 · 리뉴얼 전",
+          "sourceUrl": "https://weddingcrowd.kr/hall/view.php?idx=1489"
+        },
+        {
+          "src": "https://www.weddingcrowd.kr/data/hall/2406/thumb-37c3dc186041bad444f370403ce5a118_900x600.jpg",
+          "alt": "파티움홀 채광",
+          "caption": "파티움홀 통창 · 리뉴얼 전",
+          "sourceUrl": "https://www.weddingcrowd.kr/hall/view.php?idx=1489"
+        },
+        {
+          "src": "https://thepartyum.com/data/editor/2106/caecbea24d50582270deab2aad0b5896_1623833265_3788.jpg",
+          "alt": "그랜드컨벤션 예식 연출",
+          "caption": "그랜드컨벤션 예식 연출 · 공식 사진",
+          "sourceUrl": "https://www.thepartyum.com/bbs/board.php?bo_table=news&wr_id=7"
+        }
+      ],
       "pricing": {
         "currency": "KRW",
         "hallRental": 16500000,
@@ -489,16 +514,31 @@
       "websiteUrl": "https://thepartyum.com/",
       "notes": "2027년 7월 리뉴얼 및 뷔페 변경 예정이라는 신부야 안내. 공식 홈페이지는 리뉴얼 조감도 상담 시 공개. 국회의사당역 도보 약 5~6분.",
       "pros": [
-        "두 가지 홀 콘셉트",
-        "국회의사당역 접근성"
+        "넓은 로비와 대형 LED 화면, 밝은 파티움홀과 어두운 컨벤션홀 선택 가능",
+        "기존 한상차림과 세미뷔페, 갈비탕 호평",
+        "주차 공간이 여유로웠다는 하객 후기"
       ],
       "cons": [
-        "공개 참고 대관료와 식대가 높은 편",
-        "리뉴얼 이후 실제 시설 및 식사 확인 필요"
+        "축의금 접수대가 인접해 혼동 가능",
+        "회 품질과 커피 제공에 아쉬움을 표한 후기",
+        "파티움홀에서 지하 연회장으로 이동 필요",
+        "주차 대수 안내가 자료별로 상이하며 리뉴얼 이후 식사 및 시설 미확정"
       ],
-      "prosConsBasis": "공식 홈페이지 및 공개 웨딩 플랫폼 시설 자료; 개인 후기 미검증",
-      "verificationStatus": "주소 및 공개 참고가 확인; 좌표와 사진 미확보",
-      "ratingsSourceUrl": "https://www.sinbuya.com/product/details/6960?estimate=120438"
+      "prosConsBasis": "2026년 공개 하객 및 본식 후기 기반 잠정 평가. 협찬 여부 및 독립 원문 검증 미완료.",
+      "verificationStatus": "사진 4장 검색 결과 확인 및 등록; 실제 앱 로딩 및 지도 좌표 미확인",
+      "ratingsSourceUrl": "https://thewedd.com/2026/03/31/더파티움-여의도-웨딩홀-주차-식사-후기/",
+      "ratings": {
+        "parking": 8,
+        "meal": 8,
+        "hall": 9
+      },
+      "ratingsType": "provisional-ai-estimate",
+      "ratingsVerification": "2026년 공개 방문·본식 후기 기반 AI 비교 점수(10점 만점), 실제 항목별 평균 아님. 지도 서비스 전체 평점 4.1/5, 834건. 리뉴얼 이후 재평가 필요.",
+      "prosConsSources": [
+        "https://thewedd.com/2026/03/31/더파티움-여의도-웨딩홀-주차-식사-후기/",
+        "https://www.weddingbook.com/review/572?reviewType=BLOG_REVIEW",
+        "https://yozmwedding.co.kr/venue/?bmode=view&idx=18228195"
+      ]
     }
   ]
 }
