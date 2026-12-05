@@ -68,6 +68,26 @@
       <ol id="reservation-items" class="todo-items" hidden></ol>
       <p id="reservation-status" role="status">예약 목록을 불러오는 중이에요.</p>
     </section>
+    <section id="calendar" class="planner" aria-labelledby="calendar-title" hidden>
+      <div class="section-heading">
+        <p class="eyebrow" lang="en">CALENDAR</p>
+        <h2 id="calendar-title">달력</h2>
+      </div>
+      <div id="calendar-month" class="calendar-month" hidden>
+        <div class="calendar-toolbar">
+          <button id="calendar-prev" type="button" aria-label="이전 달">‹</button>
+          <h3 id="calendar-month-label" aria-live="polite"></h3>
+          <button id="calendar-next" type="button" aria-label="다음 달">›</button>
+        </div>
+        <table class="calendar-grid" aria-labelledby="calendar-month-label">
+          <thead><tr><th scope="col">일</th><th scope="col">월</th><th scope="col">화</th><th scope="col">수</th><th scope="col">목</th><th scope="col">금</th><th scope="col">토</th></tr></thead>
+          <tbody id="calendar-days"></tbody>
+        </table>
+      </div>
+      <h3 id="calendar-bookings-title" class="calendar-bookings-title" hidden>이달의 예약</h3>
+      <ol id="calendar-bookings" class="todo-items" aria-labelledby="calendar-bookings-title" hidden></ol>
+      <p id="calendar-status" role="status">예약 일정을 불러오는 중이에요.</p>
+    </section>
     <section id="detail" class="venue-detail" aria-label="예식장 상세 정보" hidden>
       <a class="venue-back" href="./#venues">← 예식장 목록</a>
       <div id="detail-content" class="detail-content">
@@ -78,6 +98,7 @@
   <nav class="bottom-nav" aria-label="결혼 준비 메뉴">
     <a href="#venues" aria-current="page"><span class="tab-icon tab-icon--venues" aria-hidden="true"></span>예식장</a>
     <a href="#reservations"><span class="tab-icon tab-icon--reservations" aria-hidden="true"></span>예약</a>
+    <a href="#calendar"><span class="tab-icon tab-icon--calendar" aria-hidden="true"></span>달력</a>
     <a href="#todos"><span class="tab-icon tab-icon--todos" aria-hidden="true"></span>할 일</a>
     <a href="#timeline"><span class="tab-icon tab-icon--timeline" aria-hidden="true"></span>타임라인</a>
   </nav>

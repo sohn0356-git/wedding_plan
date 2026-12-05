@@ -117,3 +117,18 @@ body{padding-bottom:calc(68px + env(safe-area-inset-bottom))}
 .rating-star--empty{color:#a9a1a5}
 .rating-star--half{background:linear-gradient(90deg,#ca8e17 50%,#a9a1a5 50%);background-clip:text;-webkit-background-clip:text;color:transparent}
 @media(max-width:380px){.detail-body{padding:18px 14px}}
+
+.tab-icon--calendar{--tab-icon:url("./assets/tab-calendar.png")}
+.calendar-month{margin-top:18px;padding:12px;border:1px solid var(--line);border-radius:12px;background:var(--white)}
+.calendar-toolbar{display:grid;grid-template-columns:44px 1fr 44px;align-items:center;text-align:center;margin-bottom:8px}
+.calendar-toolbar h3,.calendar-bookings-title{font-size:16px;margin:0}
+.calendar-toolbar button{min-height:44px;border:0;border-radius:8px;background:var(--paper);color:var(--accent);font-size:24px}
+.calendar-grid{table-layout:fixed;width:100%;border-collapse:collapse;text-align:center}
+.calendar-grid th{font-size:12px;color:var(--muted);font-weight:500;padding:6px 0}
+.calendar-grid td{height:40px;padding:0}
+.calendar-day{position:relative;display:inline-grid;place-items:center;min-width:30px;min-height:30px;border-radius:8px;font-size:13px}
+.calendar-day[aria-current="date"]{outline:1px solid #c99aaf;color:var(--accent);font-weight:700}
+.calendar-day.has-booking{background:#f6e9ef;color:var(--accent);font-weight:700;padding-bottom:5px}
+.calendar-day.has-booking::after{content:"";position:absolute;bottom:4px;width:4px;height:4px;border-radius:50%;background:var(--accent)}
+.calendar-bookings-title{margin:22px 0 10px}
+#calendar-status{color:var(--muted);font-size:14px}

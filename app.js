@@ -126,6 +126,78 @@ function trackReservationTimes(rows) {
   update();
 }
 
+function reservationRow({ name, when }) {
+  const timestamp = Date.parse(when);
+  const row = element('li', null, 'reservation-row');
+  const time = element('time', date.format(timestamp));
+  time.dateTime = when;
+  row.append(element('strong', name), time);
+  return { row, timestamp };
+}
+
+function setupCalendar(reservations) {
+  const seoulDay = new Intl.DateTimeFormat('sv-SE', { timeZone: 'Asia/Seoul' });
+  const monthTitle = new Intl.DateTimeFormat('ko-KR', { year: 'numeric', month: 'long', timeZone: 'UTC' });
+  const today = seoulDay.format(Date.now());
+  const selected = new Date(`${today.slice(0, 7)}-01T00:00:00Z`);
+  const rows = reservations.map(reservationRow);
+  const byDay = new Map();
+  for (const entry of rows) {
+    const key = seoulDay.format(entry.timestamp);
+    if (!byDay.has(key)) byDay.set(key, []);
+    byDay.get(key).push(entry.row);
+  }
+
+  function renderMonth() {
+    const monthKey = selected.toISOString().slice(0, 7);
+    const grid = byId('calendar-days');
+    const bookings = byId('calendar-bookings');
+    const status = byId('calendar-status');
+    byId('calendar-month-label').textContent = monthTitle.format(selected);
+    grid.replaceChildren();
+    bookings.replaceChildren();
+    const days = new Date(Date.UTC(selected.getUTCFullYear(), selected.getUTCMonth() + 1, 0)).getUTCDate();
+    const firstWeekday = selected.getUTCDay();
+
+    for (let offset = 0; offset < firstWeekday + days; offset += 7) {
+      const week = element('tr');
+      for (let column = 0; column < 7; column++) {
+        const cell = element('td');
+        const day = offset + column - firstWeekday + 1;
+        if (day >= 1 && day <= days) {
+          const key = `${monthKey}-${String(day).padStart(2, '0')}`;
+          const time = element('time', day, 'calendar-day');
+          time.dateTime = key;
+          if (key === today) time.setAttribute('aria-current', 'date');
+          const matches = byDay.get(key);
+          if (matches) {
+            time.classList.add('has-booking');
+            time.setAttribute('aria-label', `${day}일, 예약 ${matches.length}건`);
+            bookings.append(...matches);
+          }
+          cell.append(time);
+        }
+        week.append(cell);
+      }
+      grid.append(week);
+    }
+    bookings.hidden = !bookings.childElementCount;
+    status.hidden = !bookings.hidden;
+    status.textContent = '이달에는 예약 일정이 없어요.';
+  }
+
+  for (const [id, direction] of [['calendar-prev', -1], ['calendar-next', 1]]) {
+    byId(id).addEventListener('click', () => {
+      selected.setUTCMonth(selected.getUTCMonth() + direction);
+      renderMonth();
+    });
+  }
+  byId('calendar-month').hidden = false;
+  byId('calendar-bookings-title').hidden = false;
+  renderMonth();
+  return rows;
+}
+
 async function loadPlanner() {
   const progress = byId('todo-progress');
   const timelineStatus = byId('timeline-status');
@@ -164,15 +236,10 @@ async function loadPlanner() {
     updateProgress();
     const reservationItems = byId('reservation-items');
     const sortedReservations = [...reservations].sort((a, b) => new Date(a.when) - new Date(b.when));
-    const reservationRows = sortedReservations.map(({ name, when }) => {
-      const row = element('li', null, 'reservation-row');
-      const time = element('time', date.format(new Date(when)));
-      time.dateTime = when;
-      row.append(element('strong', name), time);
-      reservationItems.append(row);
-      return { row, timestamp: Date.parse(when) };
-    });
-    if (reservationRows.length) trackReservationTimes(reservationRows);
+    const reservationRows = sortedReservations.map(reservationRow);
+    reservationItems.append(...reservationRows.map(({ row }) => row));
+    const calendarRows = setupCalendar(sortedReservations);
+    if (reservationRows.length) trackReservationTimes([...reservationRows, ...calendarRows]);
     reservationItems.hidden = !sortedReservations.length;
     reservationStatus.hidden = Boolean(sortedReservations.length);
     reservationStatus.textContent = '등록된 방문 예약이 없어요.';
@@ -190,6 +257,7 @@ async function loadPlanner() {
     console.error(error);
     progress.textContent = '할 일을 불러올 수 없어요.';
     reservationStatus.textContent = '예약 목록을 불러올 수 없어요.';
+    byId('calendar-status').textContent = '예약 일정을 불러올 수 없어요.';
     timelineStatus.textContent = '일정을 불러올 수 없어요.';
     timelineStatus.hidden = false;
   }
