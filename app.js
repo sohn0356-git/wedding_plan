@@ -232,7 +232,7 @@ function showVenue(venue) {
   const ratings = element('dl', null, 'venue-ratings');
   for (const [key, label] of [['parking', '주차'], ['meal', '식사'], ['hall', '홀']]) {
     const score = venue.ratings?.[key];
-    const value = Number.isFinite(score) && score >= 0 && score <= 10 ? `${score} / 10` : '미평가';
+    const value = Number.isFinite(score) && score >= 0 && score <= 10 ? `★ ${score / 2} / 5` : '미평가';
     const field = element('div');
     field.append(element('dt', label), element('dd', value));
     ratings.append(field);
