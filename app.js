@@ -203,13 +203,6 @@ function setupCalendar(reservations) {
           const time = element('time', day);
           time.dateTime = key;
           button.append(time);
-          if (matches.length) {
-            const kinds = [...new Set(matches.map(entry => entry.month.kind === 'visit' ? '방문' : entry.month.kind === 'reservation' ? '예약' : '일정'))];
-            const label = element('small', kinds.join('·'));
-            label.style.display = 'block';
-            label.style.fontSize = '10px';
-            button.append(label);
-          }
           button.addEventListener('click', () => openLetter(key, matches));
           cell.append(button);
         }
