@@ -33,10 +33,12 @@
       "websiteUrl": "https://www.hotelamanti.com/",
       "notes": "방문 상담에서 희망 예식 시간, 보증 인원, 주차 지원과 식대에 포함된 항목을 확인하기.",
       "ratings": {
-        "parking": 8,
-        "meal": 8,
-        "hall": 9
-      }
+        "parking": null,
+        "meal": null,
+        "hall": null
+      },
+      "ratingsVerification": "항목별 실제 이용객 평점 및 표본 수 미확인",
+      "verificationStatus": "기존 정보 출처 개별 대조 미완료"
     },
     {
       "id": "k-turtle",
@@ -70,10 +72,12 @@
       "websiteUrl": "http://www.k-turtle.co.kr/",
       "notes": null,
       "ratings": {
-        "parking": 7,
-        "meal": 8,
-        "hall": 8
-      }
+        "parking": null,
+        "meal": null,
+        "hall": null
+      },
+      "ratingsVerification": "항목별 실제 이용객 평점 및 표본 수 미확인",
+      "verificationStatus": "기존 정보 출처 개별 대조 미완료"
     },
     {
       "id": "seoul-wedding-tower",
@@ -107,10 +111,12 @@
       "websiteUrl": "http://blog.naver.com/swtower7",
       "notes": null,
       "ratings": {
-        "parking": 9,
-        "meal": 8,
-        "hall": 9
-      }
+        "parking": null,
+        "meal": null,
+        "hall": null
+      },
+      "ratingsVerification": "항목별 실제 이용객 평점 및 표본 수 미확인",
+      "verificationStatus": "기존 정보 출처 개별 대조 미완료"
     },
     {
       "id": "dmc-tower",
@@ -153,10 +159,12 @@
       "websiteUrl": "http://www.dmcwedding.co.kr",
       "notes": null,
       "ratings": {
-        "parking": 10,
-        "meal": 9,
-        "hall": 9
-      }
+        "parking": null,
+        "meal": null,
+        "hall": null
+      },
+      "ratingsVerification": "항목별 실제 이용객 평점 및 표본 수 미확인",
+      "verificationStatus": "기존 정보 출처 개별 대조 미완료"
     },
     {
       "id": "withus-yeongdeungpo",
@@ -190,10 +198,12 @@
       "websiteUrl": "http://www.withus.kr",
       "notes": null,
       "ratings": {
-        "parking": 6,
-        "meal": 9,
-        "hall": 9
-      }
+        "parking": null,
+        "meal": null,
+        "hall": null
+      },
+      "ratingsVerification": "항목별 실제 이용객 평점 및 표본 수 미확인",
+      "verificationStatus": "기존 정보 출처 개별 대조 미완료"
     },
     {
       "id": "the-convention-jamsil",
@@ -236,10 +246,12 @@
       "websiteUrl": "https://jamsil.theconvention.co.kr",
       "notes": null,
       "ratings": {
-        "parking": 7,
-        "meal": 9,
-        "hall": 9
-      }
+        "parking": null,
+        "meal": null,
+        "hall": null
+      },
+      "ratingsVerification": "항목별 실제 이용객 평점 및 표본 수 미확인",
+      "verificationStatus": "기존 정보 출처 개별 대조 미완료"
     },
     {
       "id": "botanic-park",
@@ -279,10 +291,12 @@
       "websiteUrl": "https://botanicparkwedding.com/",
       "notes": null,
       "ratings": {
-        "parking": 9,
-        "meal": 9,
-        "hall": 9
-      }
+        "parking": null,
+        "meal": null,
+        "hall": null
+      },
+      "ratingsVerification": "항목별 실제 이용객 평점 및 표본 수 미확인",
+      "verificationStatus": "기존 정보 출처 개별 대조 미완료"
     },
     {
       "id": "chapel-nonhyeon",
@@ -325,10 +339,12 @@
       "websiteUrl": "https://www.instagram.com/thechapel_official/",
       "notes": null,
       "ratings": {
-        "parking": 5,
-        "meal": 8,
-        "hall": 10
-      }
+        "parking": null,
+        "meal": null,
+        "hall": null
+      },
+      "ratingsVerification": "항목별 실제 이용객 평점 및 표본 수 미확인",
+      "verificationStatus": "기존 정보 출처 개별 대조 미완료"
     },
     {
       "id": "chapel-cheongdam",
@@ -371,10 +387,12 @@
       "websiteUrl": "https://thechapel.co.kr",
       "notes": null,
       "ratings": {
-        "parking": 6,
-        "meal": 9,
-        "hall": 10
-      }
+        "parking": null,
+        "meal": null,
+        "hall": null
+      },
+      "ratingsVerification": "항목별 실제 이용객 평점 및 표본 수 미확인",
+      "verificationStatus": "기존 정보 출처 개별 대조 미완료"
     },
     {
       "id": "apelgamo-gongdeok",
@@ -414,10 +432,12 @@
       "websiteUrl": "http://www.apelgamo.com",
       "notes": null,
       "ratings": {
-        "parking": 8,
-        "meal": 10,
-        "hall": 8
-      }
+        "parking": null,
+        "meal": null,
+        "hall": null
+      },
+      "ratingsVerification": "항목별 실제 이용객 평점 및 표본 수 미확인",
+      "verificationStatus": "기존 정보 출처 개별 대조 미완료"
     },
     {
       "id": "el-tower",
@@ -457,10 +477,12 @@
       "websiteUrl": "https://eltower.co.kr",
       "notes": null,
       "ratings": {
-        "parking": 9,
-        "meal": 9,
-        "hall": 9
-      }
+        "parking": null,
+        "meal": null,
+        "hall": null
+      },
+      "ratingsVerification": "항목별 실제 이용객 평점 및 표본 수 미확인",
+      "verificationStatus": "기존 정보 출처 개별 대조 미완료"
     },
     {
       "id": "l65-convention",
@@ -497,10 +519,12 @@
       "websiteUrl": "http://www.l65hotelwedding.co.kr",
       "notes": null,
       "ratings": {
-        "parking": 8,
-        "meal": 9,
-        "hall": 9
-      }
+        "parking": null,
+        "meal": null,
+        "hall": null
+      },
+      "ratingsVerification": "항목별 실제 이용객 평점 및 표본 수 미확인",
+      "verificationStatus": "기존 정보 출처 개별 대조 미완료"
     },
     {
       "id": "grandhill-convention",
@@ -540,10 +564,12 @@
       "websiteUrl": "https://www.grandhill.co.kr",
       "notes": null,
       "ratings": {
-        "parking": 9,
-        "meal": 9,
-        "hall": 10
-      }
+        "parking": null,
+        "meal": null,
+        "hall": null
+      },
+      "ratingsVerification": "항목별 실제 이용객 평점 및 표본 수 미확인",
+      "verificationStatus": "기존 정보 출처 개별 대조 미완료"
     },
     {
       "id": "g-tower",
@@ -583,10 +609,12 @@
       "websiteUrl": "https://www.g-towerconvention.kr",
       "notes": null,
       "ratings": {
-        "parking": 10,
-        "meal": 9,
-        "hall": 9
-      }
+        "parking": null,
+        "meal": null,
+        "hall": null
+      },
+      "ratingsVerification": "항목별 실제 이용객 평점 및 표본 수 미확인",
+      "verificationStatus": "기존 정보 출처 개별 대조 미완료"
     },
     {
       "id": "sangnok-art-hall",
@@ -626,10 +654,12 @@
       "websiteUrl": "http://srwedding.co.kr/",
       "notes": null,
       "ratings": {
-        "parking": 8,
-        "meal": 9,
-        "hall": 9
-      }
+        "parking": null,
+        "meal": null,
+        "hall": null
+      },
+      "ratingsVerification": "항목별 실제 이용객 평점 및 표본 수 미확인",
+      "verificationStatus": "기존 정보 출처 개별 대조 미완료"
     },
     {
       "id": "dinoche-convention",
@@ -663,10 +693,12 @@
       "websiteUrl": null,
       "notes": "왕십리역과 연결된 비트플렉스의 단독홀. 층고 약 10m, 6~7층 연회장 뷔페. 쇼핑몰 공용 주차장이라 주말 입차 대기가 있다는 후기가 있어요.",
       "ratings": {
-        "parking": 7,
-        "meal": 8,
-        "hall": 9
-      }
+        "parking": null,
+        "meal": null,
+        "hall": null
+      },
+      "ratingsVerification": "항목별 실제 이용객 평점 및 표본 수 미확인",
+      "verificationStatus": "기존 정보 출처 개별 대조 미완료"
     },
     {
       "id": "les-noces-blanche",
@@ -700,15 +732,17 @@
       "websiteUrl": null,
       "notes": "왕십리역 9번 출구 인근 어두운 단독홀. 뷔페 하객 후기는 대체로 긍정적이며, 일부 좌석은 홀 기둥으로 시야가 가려질 수 있어요. 하객 무료 주차 시간은 상담 시 확인하세요.",
       "ratings": {
-        "parking": 8,
-        "meal": 8,
-        "hall": 8
-      }
+        "parking": null,
+        "meal": null,
+        "hall": null
+      },
+      "ratingsVerification": "항목별 실제 이용객 평점 및 표본 수 미확인",
+      "verificationStatus": "기존 정보 출처 개별 대조 미완료"
     },
     {
       "id": "yeoyulri-yeouido",
       "name": "웨딩여율리",
-      "hall": "라온제나홀",
+      "hall": null,
       "area": "서울 영등포구 · 여의도",
       "address": "서울 영등포구 국제금융로6길 26 한국노총빌딩 5층",
       "location": null,
@@ -724,19 +758,21 @@
           95000
         ],
         "minimumGuests": 200,
-        "sourceUrl": "https://audi-design.co.kr/wedding/halls/85b6ba8e",
-        "conditions": "웨딩북·다이렉트·아이웨딩 공개 참고가. 보증인원 200~300명, 2028년 1월 실제 견적 별도 확인."
+        "sourceUrl": "https://cleankr.com/wedding-venue/wedingyeoyulri-85b6",
+        "conditions": "2026-11-30 수집 웨딩 플랫폼 공개 참고가. 2028년 1월 계약가 미확정."
       },
       "eventDateTime": null,
       "isExample": false,
       "directionsUrl": "https://map.naver.com/p/search/%EC%9B%A8%EB%94%A9%EC%97%AC%EC%9C%A8%EB%A6%AC",
-      "websiteUrl": "https://www.yyrwed.com/main/",
-      "notes": "단독홀 250석, 70분 분리예식, 뷔페, 여의도역 5번 출구 도보 3분. 주차 400~600대(자료별 차이), 하객 2시간 무료. 평점은 공개 후기 기반 자체 평가. 좌표와 사진 URL 미확인. https://www.weddingnote.co.kr/halls/seoul/wedding-yeoyulri",
+      "websiteUrl": "https://www.yyrwed.com/",
+      "notes": "공식 홈페이지: 단독 예식, 여의도역 5번 출구 도보 3분, 무료 주차 2시간. https://www.yyrwed.com/ ; 마이웨딩프렌즈: 70분 분리예식, 뷔페, 주차 500대(건물 200대·제2주차장 300대). https://app.myweddingfriendz.com/weddinghall/weddinghall_view.asp?PartnerNo=357 ; 다른 가격 비교 자료는 주차 600대로 표기하여 실제 수용 대수 상담 필요. 홀 좌석수 미확인.",
       "ratings": {
-        "parking": 8,
-        "meal": 10,
-        "hall": 8
-      }
+        "parking": null,
+        "meal": null,
+        "hall": null
+      },
+      "ratingsVerification": "항목별 실제 이용객 평점 및 표본 수 미확인",
+      "verificationStatus": "2026-12-05 공식 홈페이지 및 공개 가격 자료 대조; 사진·좌표·홀 좌석수 미확인"
     }
   ]
 }
