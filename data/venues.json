@@ -403,7 +403,32 @@
         "lng": 126.9008
       },
       "locationVerification": "당산역 인근 근사 좌표, 건물 중심점 미검증",
-      "photos": [],
+      "photos": [
+        {
+          "src": "https://www.grandconvention.co.kr/attachList/upload/hall/c20200601094811140/p20200601104416247/add20251207140135767.jpg",
+          "alt": "리젠시홀 전체",
+          "caption": "리젠시홀 · 공식 홈페이지",
+          "sourceUrl": "https://www.grandconvention.co.kr/"
+        },
+        {
+          "src": "https://weddingcrowd.kr/data/hall/2406/20210423141138_1-7.jpg",
+          "alt": "그랜드홀 내부",
+          "caption": "그랜드홀 · 블랙톤",
+          "sourceUrl": "https://weddingcrowd.kr/hall/view.php?idx=628"
+        },
+        {
+          "src": "https://cdn.imweb.me/upload/S20240204aca494e0b4938/b42f32f446fdd.png",
+          "alt": "리젠시홀 단상",
+          "caption": "리젠시홀 · 단상",
+          "sourceUrl": "https://yozmwedding.co.kr/76/?bmode=view&idx=125386518"
+        },
+        {
+          "src": "https://cdn.prod.website-files.com/66a1eeaa00f1c86c3dbae974/66e0020428295b91c03d984c_1318298275_img_577_1_1687396315.webp",
+          "alt": "뷔페 연회장",
+          "caption": "뷔페 연회장",
+          "sourceUrl": "https://www.directwedding.co.kr/weddinghall/hall0062"
+        }
+      ],
       "pricing": {
         "currency": "KRW",
         "hallRental": [
