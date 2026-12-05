@@ -33,6 +33,8 @@ function photoImage(photo, className) {
   const image = element('img', null, className);
   image.src = photo.src;
   image.alt = photo.alt;
+  image.loading = 'lazy';
+  image.addEventListener('error', () => image.remove(), { once: true });
   return image;
 }
 
@@ -46,7 +48,17 @@ function showVenue(venue) {
   const title = element('h2', venue.name);
   title.id = 'detail-title';
   body.append(title, element('p', [venue.hall, venue.address].filter(Boolean).join(' · ')));
-  if (photo?.caption) body.append(element('small', photo.caption, 'photo-caption'));
+  if (photo?.caption) {
+    const caption = element('small', null, 'photo-caption');
+    if (photo.sourceUrl) {
+      const source = element('a', photo.caption);
+      source.href = photo.sourceUrl;
+      source.target = '_blank';
+      source.rel = 'noopener noreferrer';
+      caption.append(source);
+    } else caption.textContent = photo.caption;
+    body.append(caption);
+  }
   if (venue.isExample) body.append(element('p', '비용, 보증 인원, 일정은 예시입니다.'));
 
   const pricing = venue.pricing ?? {};

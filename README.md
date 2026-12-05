@@ -6,7 +6,7 @@
 python -m http.server 3000
 ```
 
-PWA 설치는 HTTPS 또는 localhost에서 지원됩니다. iPhone Safari에서는 공유 메뉴의 **홈 화면에 추가**를 사용합니다. 온라인에서 처음 열면 사이트와 예식장 데이터가 캐시됩니다. 지도 배경과 외부 링크는 인터넷 연결이 필요합니다.
+PWA 설치는 HTTPS 또는 localhost에서 지원됩니다. iPhone Safari에서는 공유 메뉴의 **홈 화면에 추가**를 사용합니다. 온라인에서 처음 열면 사이트와 예식장 데이터가 캐시됩니다. 지도 배경과 식장 사진은 외부 서비스에서 제공되므로 인터넷 연결이 필요합니다.
 
 ## 예식장 데이터
 
@@ -20,6 +20,7 @@ PWA 설치는 HTTPS 또는 localhost에서 지원됩니다. iPhone Safari에서�
 | `location.lat`, `location.lng` | 핀에 사용할 WGS84 위도와 경도 |
 | `photos` | 이미지 객체 배열. 첫 번째 이미지를 목록과 상세 화면에 사용 |
 | `photos[].src`, `alt`, `caption` | 프로젝트 상대 경로나 HTTPS URL, 대체 텍스트, 사진 설명 |
+| `photos[].sourceUrl` | 사진 출처를 확인할 수 있는 HTTPS 링크 |
 | `pricing.currency` | 현재 화면이 지원하는 통화인 `KRW` |
 | `pricing.hallRental`, `mealPerGuest` | 홀 대관비와 1인 식대, 원 단위 정수 |
 | `pricing.minimumGuests` | 최소 보증 인원, 정수 |

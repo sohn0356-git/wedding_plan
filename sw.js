@@ -1,8 +1,8 @@
-const cacheName = 'wedding-note-v1';
+const cacheName = 'wedding-note-v2';
 const shell = [
   './', './index.html', './style.css', './app.js', './manifest.webmanifest',
   './data/venues.json', './assets/icon-192.png', './assets/icon-512.png',
-  './assets/icon-maskable.png', './assets/ballroom.webp',
+  './assets/icon-maskable.png',
 ];
 
 self.addEventListener('install', (event) => {
