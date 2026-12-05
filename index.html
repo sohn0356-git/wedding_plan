@@ -26,12 +26,12 @@
           <button id="install" class="install" type="button" hidden>홈 화면에 추가</button>
         </div>
         <h2 id="venues-title">예식장 지도</h2>
-        <p>지도를 끌어서 이동하고, 두 손가락으로 확대·축소할 수 있어요.</p>
+        <p>하트는 예식장 위치예요. 숫자를 누르면 가까이 모인 예식장이 확대돼요.</p>
       </div>
       <div class="venue-layout">
         <div class="map-frame">
-          <div id="map" class="map" role="region" aria-label="예식장 위치 지도"><div id="tiles" aria-hidden="true"></div><div id="pins"></div></div>
-          <div class="map-controls"><button id="zoom-in" type="button" aria-label="지도 확대">+</button><button id="zoom-out" type="button" aria-label="지도 축소">−</button></div>
+          <div id="map" class="map" role="region" aria-label="예식장 위치 지도" tabindex="-1"><div id="tiles" aria-hidden="true"></div><div id="pins"></div><div id="map-clusters"></div></div>
+          <div class="map-controls"><button id="zoom-in" type="button" aria-label="지도 확대">+</button><button id="zoom-out" type="button" aria-label="지도 축소">−</button><button id="reset-map" type="button" aria-label="전체 예식장 지도 보기">전체</button></div>
           <span id="map-message" class="map-message">지도 불러오는 중</span>
           <a class="attribution" href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap</a>
         </div>

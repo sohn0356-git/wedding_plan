@@ -2,6 +2,7 @@ const byId = (id) => document.getElementById(id);
 const map = byId('map');
 const tiles = byId('tiles');
 const pins = byId('pins');
+const clusterLayer = byId('map-clusters');
 const mapMessage = byId('map-message');
 const selectedVenueId = new URLSearchParams(location.search).get('venue');
 const installButton = byId('install');
@@ -302,6 +303,7 @@ let zoom = 15;
 let center;
 let markers = [];
 let tileNodes = new Map();
+let clusterNodes = new Map();
 
 function project({ lat, lng }, level) {
   const size = tileSize * 2 ** level;
@@ -369,19 +371,75 @@ function renderMap() {
     pin.style.top = `${height / 2 + dy}px`;
     pin.hidden = Math.abs(dx) > width / 2 || Math.abs(dy) > height / 2;
   }
-  layoutPinLabels(width);
+  layoutPinLabels(width, renderClusters(width, height));
   byId('zoom-in').disabled = zoom === maxZoom;
   byId('zoom-out').disabled = zoom === minZoom;
 }
 
-function layoutPinLabels(width) {
+function renderClusters(width, height) {
+  const groups = [];
+  const radius = 40;
+  if (zoom < maxZoom) {
+    for (const marker of markers) {
+      if (marker.pin.hidden) continue;
+      const x = parseFloat(marker.pin.style.left);
+      const y = parseFloat(marker.pin.style.top) - 17;
+      const group = groups.find((candidate) => Math.hypot(candidate.x - x, candidate.y - y) < radius);
+      if (group) group.markers.push(marker);
+      else groups.push({ x, y, markers: [marker] });
+    }
+  }
+
+  const nextNodes = new Map();
+  const bounds = [];
+  for (const group of groups) {
+    if (group.markers.length < 2) continue;
+    const key = group.markers.map(({ venue }) => venue.id).join(',');
+    let node = clusterNodes.get(key);
+    if (!node) {
+      node = element('button', group.markers.length, 'map-cluster');
+      node.type = 'button';
+      node.setAttribute('aria-label', `예식장 ${group.markers.length}곳 모아 보기, 지도 확대`);
+      node.addEventListener('click', () => {
+        const x = parseFloat(node.style.left) - map.clientWidth / 2;
+        const y = parseFloat(node.style.top) - map.clientHeight / 2;
+        const level = limitZoom(zoom + 1.5);
+        const scale = 2 ** (level - zoom);
+        applyMapView(level, (center.x + x) * scale, (center.y + y) * scale);
+        if (!node.isConnected) map.focus({ preventScroll: true });
+      });
+      clusterLayer.append(node);
+    }
+
+    let x = 0;
+    let y = 0;
+    for (const { pin } of group.markers) {
+      x += parseFloat(pin.style.left);
+      y += parseFloat(pin.style.top) - 17;
+      pin.hidden = true;
+    }
+    x = Math.max(22, Math.min(width - 22, x / group.markers.length));
+    y = Math.max(22, Math.min(height - 22, y / group.markers.length));
+    node.style.left = `${x}px`;
+    node.style.top = `${y}px`;
+    bounds.push({ left: x - 22, right: x + 22, top: y - 22, bottom: y + 22 });
+    nextNodes.set(key, node);
+  }
+  for (const [key, node] of clusterNodes) {
+    if (!nextNodes.has(key)) node.remove();
+  }
+  clusterNodes = nextNodes;
+  return bounds;
+}
+
+function layoutPinLabels(width, clusterBounds) {
   const visible = markers.filter(({ pin }) => !pin.hidden);
   const iconBounds = visible.map(({ pin }) => {
     const x = parseFloat(pin.style.left);
     const y = parseFloat(pin.style.top) - 17;
     return { left: x - 14, right: x + 14, top: y - 14, bottom: y + 14 };
   });
-  const occupied = [...iconBounds];
+  const occupied = [...iconBounds, ...clusterBounds];
 
   visible.forEach(({ pin, label }, index) => {
     const icon = iconBounds[index];
@@ -394,11 +452,11 @@ function layoutPinLabels(width) {
     const fit = placements.find(({ left }) => {
       const right = left + labelWidth;
       return left >= 3 && right <= width - 3 && !occupied.some((box) =>
-        left < box.right && right > box.left && y - 10 < box.bottom && y + 10 > box.top);
+        left < box.right && right > box.left && y - 12 < box.bottom && y + 12 > box.top);
     });
     pin.dataset.labelSide = fit?.side ?? (icon.right + labelWidth + 4 <= width ? 'right' : 'left');
     pin.classList.toggle('label-overlaps', !fit);
-    if (fit) occupied.push({ left: fit.left, right: fit.left + labelWidth, top: y - 10, bottom: y + 10 });
+    if (fit) occupied.push({ left: fit.left, right: fit.left + labelWidth, top: y - 12, bottom: y + 12 });
   });
 }
 
@@ -439,6 +497,7 @@ function fitVenues() {
   renderMap();
 }
 
+byId('reset-map').addEventListener('click', fitVenues);
 byId('zoom-in').addEventListener('click', () => setZoom(zoom + 1));
 byId('zoom-out').addEventListener('click', () => setZoom(zoom - 1));
 new ResizeObserver(() => {
