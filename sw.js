@@ -2,6 +2,7 @@ const revision = 'local-v13';
 const cacheName = `wedding-note-${revision}`;
 const shell = [
   './', './index.html', './style.css', './app.js', './manifest.webmanifest',
+  './assets/vendor/maplibre-gl-4.7.1.js', './assets/vendor/maplibre-gl-4.7.1.css',
   './data/venues.json', './data/districts.json', './data/planner.json', './assets/icon-blush-192.png', './assets/icon-blush-512.png',
   './assets/icon-blush-maskable.png',
   './assets/tab-venues.png', './assets/tab-reservations.png', './assets/tab-todos.png', './assets/tab-timeline.png', './assets/tab-calendar.png',

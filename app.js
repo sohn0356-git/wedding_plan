@@ -400,7 +400,7 @@ let zoom = 15;
 let center;
 let markers = [];
 let districtLabels = [];
-let tileNodes = new Map();
+let basemap;
 let clusterNodes = new Map();
 
 function project({ lat, lng }, level) {
@@ -412,57 +412,56 @@ function project({ lat, lng }, level) {
   };
 }
 
-function updateMapMessage() {
-  const images = [...tileNodes.values()];
-  mapMessage.hidden = images.some((image) => image.naturalWidth > 0);
-  mapMessage.textContent = images.every((image) => image.complete)
-    ? '배경 지도를 불러올 수 없어요'
-    : '지도 불러오는 중';
+function syncBasemap() {
+  if (!basemap || !center) return;
+  const world = tileSize * 2 ** zoom;
+  const lng = center.x / world * 360 - 180;
+  const lat = Math.atan(Math.sinh(Math.PI * (1 - 2 * center.y / world))) * 180 / Math.PI;
+  // MapLibre's zoom uses a 512px world tile; the overlays use a 256px tile.
+  basemap.jumpTo({ center: [lng, lat], zoom: zoom - 1 });
+}
+
+async function loadBasemap() {
+  try {
+    const [response] = await Promise.all([
+      fetch('https://tiles.openfreemap.org/styles/liberty'),
+      import('./assets/vendor/maplibre-gl-4.7.1.js'),
+    ]);
+    if (!response.ok) throw new Error(`Basemap style HTTP ${response.status}`);
+    const style = await response.json();
+    style.layers = style.layers.filter((layer) => layer.type !== 'symbol');
+    basemap = new globalThis.maplibregl.Map({
+      container: tiles,
+      style,
+      interactive: false,
+      attributionControl: false,
+      trackResize: false,
+      fadeDuration: 0,
+      center: [126.98, 37.55],
+      zoom: 9,
+    });
+    basemap.getCanvas().tabIndex = -1;
+    basemap.on('load', () => { mapMessage.hidden = true; });
+    basemap.on('error', (event) => {
+      console.error(event.error);
+      if (!mapMessage.hidden) mapMessage.textContent = '배경 지도를 불러올 수 없어요';
+    });
+    syncBasemap();
+  } catch (error) {
+    console.error(error);
+    mapMessage.textContent = '배경 지도를 불러올 수 없어요';
+  }
 }
 
 function renderMap() {
   if (!center) return;
+  syncBasemap();
   const width = map.clientWidth;
   const height = map.clientHeight;
-  const left = center.x - width / 2;
-  const top = center.y - height / 2;
-  const tileZoom = Math.floor(zoom);
-  const tileCount = 2 ** tileZoom;
-  const displayTileSize = tileSize * 2 ** (zoom - tileZoom);
-  const nextTiles = new Map();
-
-  for (let y = Math.floor(top / displayTileSize); y <= Math.floor((top + height) / displayTileSize); y++) {
-    if (y < 0 || y >= tileCount) continue;
-    for (let x = Math.floor(left / displayTileSize); x <= Math.floor((left + width) / displayTileSize); x++) {
-      const key = `${tileZoom}/${x}/${y}`;
-      let tile = tileNodes.get(key);
-      if (!tile) {
-        tile = element('img');
-        tile.alt = '';
-        tile.addEventListener('load', updateMapMessage);
-        tile.addEventListener('error', () => {
-          tile.style.visibility = 'hidden';
-          updateMapMessage();
-        });
-        const wrappedX = ((x % tileCount) + tileCount) % tileCount;
-        tile.src = `https://basemaps.cartocdn.com/rastertiles/voyager_nolabels/${tileZoom}/${wrappedX}/${y}.png`;
-        tiles.append(tile);
-      }
-      tile.style.width = tile.style.height = `${displayTileSize}px`;
-      tile.style.left = `${x * displayTileSize - left}px`;
-      tile.style.top = `${y * displayTileSize - top}px`;
-      nextTiles.set(key, tile);
-    }
-  }
-  for (const [key, tile] of tileNodes) {
-    if (!nextTiles.has(key)) tile.remove();
-  }
-  tileNodes = nextTiles;
-  updateMapMessage();
+  const worldWidth = tileSize * 2 ** zoom;
 
   for (const { venue, pin } of markers) {
     const point = project(venue.location, zoom);
-    const worldWidth = displayTileSize * tileCount;
     const dx = point.x - center.x - Math.round((point.x - center.x) / worldWidth) * worldWidth;
     const dy = point.y - center.y;
     pin.style.left = `${width / 2 + dx}px`;
@@ -635,6 +634,7 @@ byId('zoom-in').addEventListener('click', () => setZoom(zoom + 1));
 byId('zoom-out').addEventListener('click', () => setZoom(zoom - 1));
 new ResizeObserver(() => {
   if (!map.clientWidth) return;
+  basemap?.resize();
   if (center) renderMap();
   else fitVenues();
 }).observe(map);
@@ -744,7 +744,10 @@ function addVenue(venue) {
   markers.push({ venue, pin, label });
 }
 
-if (selectedVenueId === null) loadDistrictLabels();
+if (selectedVenueId === null) {
+  loadDistrictLabels();
+  loadBasemap();
+}
 
 try {
   const response = await fetch('./data/venues.json');

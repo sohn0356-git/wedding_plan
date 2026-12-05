@@ -23,8 +23,7 @@ h2{font-size:clamp(36px,4vw,49px);margin:0}
 .map-frame{position:relative;min-height:420px;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#f3f0ed}
 .map{position:absolute;inset:0;overflow:hidden;cursor:grab;touch-action:none;user-select:none}
 .map.is-dragging,.map.is-dragging a{cursor:grabbing}
-#tiles img,.pin{position:absolute}
-#tiles img{width:256px;height:256px;pointer-events:none}
+.pin{position:absolute}
 #tiles{position:absolute;inset:0;pointer-events:none}
 .map-controls{position:absolute;right:12px;top:12px;z-index:2;display:grid;border:1px solid var(--line);border-radius:7px;overflow:hidden}
 .map-controls button{width:39px;height:39px;border:0;background:var(--white);font-size:21px}
