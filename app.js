@@ -374,6 +374,17 @@ function showVenue(venue) {
   if (pricing.conditions) {
     body.append(element('p', `공개 참고가 · ${pricing.conditions} 실제 견적은 예식일과 계약 조건에 따라 달라집니다.`));
   }
+  for (const [key, label] of [['pros', '장점'], ['cons', '단점 및 확인사항']]) {
+    if (!Array.isArray(venue[key]) || !venue[key].length) continue;
+    const list = element('ul');
+    for (const item of venue[key]) list.append(element('li', item));
+    body.append(element('h2', label, 'rating-heading'), list);
+  }
+  if (venue.prosConsBasis) body.append(element('p', venue.prosConsBasis));
+  for (const url of venue.prosConsSources ?? []) {
+    const link = element('a', '장단점 참고 출처 ↗', 'directions');
+    link.href = url; link.target = '_blank'; link.rel = 'noopener noreferrer'; body.append(link);
+  }
   if (venue.notes) body.append(element('p', venue.notes));
   for (const [label, url] of [['가격 출처 ↗', pricing.sourceUrl], ['네이버 지도에서 보기 ↗', venue.directionsUrl], ['호텔 웹사이트 ↗', venue.websiteUrl]]) {
     if (!url) continue;
