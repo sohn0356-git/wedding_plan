@@ -1,0 +1,254 @@
+const byId = (id) => document.getElementById(id);
+const map = byId('map');
+const tiles = byId('tiles');
+const pins = byId('pins');
+const mapMessage = byId('map-message');
+const dialog = byId('detail');
+const installButton = byId('install');
+let installPrompt;
+window.addEventListener('beforeinstallprompt', (event) => {
+  event.preventDefault();
+  installPrompt = event;
+  installButton.hidden = false;
+});
+installButton.addEventListener('click', async () => {
+  if (!installPrompt) return;
+  await installPrompt.prompt();
+  installPrompt = undefined;
+  installButton.hidden = true;
+});
+window.addEventListener('appinstalled', () => { installButton.hidden = true; });
+
+const money = new Intl.NumberFormat('ko-KR', { style: 'currency', currency: 'KRW' });
+const date = new Intl.DateTimeFormat('ko-KR', { dateStyle: 'long', timeStyle: 'short', timeZone: 'Asia/Seoul' });
+
+function element(tag, text, className) {
+  const node = document.createElement(tag);
+  if (text != null) node.textContent = text;
+  if (className) node.className = className;
+  return node;
+}
+
+function photoImage(photo, className) {
+  const image = element('img', null, className);
+  image.src = photo.src;
+  image.alt = photo.alt;
+  return image;
+}
+
+function showVenue(venue) {
+  const content = byId('detail-content');
+  content.replaceChildren();
+  const photo = venue.photos?.[0];
+  if (photo) content.append(photoImage(photo, 'detail-photo'));
+
+  const body = element('div', null, 'detail-body');
+  const title = element('h2', venue.name);
+  title.id = 'detail-title';
+  body.append(title, element('p', [venue.hall, venue.address].filter(Boolean).join(' · ')));
+  if (photo?.caption) body.append(element('small', photo.caption, 'photo-caption'));
+  if (venue.isExample) body.append(element('p', '비용, 보증 인원, 일정은 예시입니다.'));
+
+  const pricing = venue.pricing ?? {};
+  const details = element('dl');
+  const fields = [
+    ['홀 대관비', pricing.hallRental == null ? null : money.format(pricing.hallRental)],
+    ['1인 식대', pricing.mealPerGuest == null ? null : money.format(pricing.mealPerGuest)],
+    ['보증 인원', pricing.minimumGuests == null ? null : `${pricing.minimumGuests}명`],
+    ['예식 일시', venue.eventDateTime ? date.format(new Date(venue.eventDateTime)) : null],
+  ];
+  for (const [label, value] of fields) {
+    const field = element('div');
+    field.append(element('dt', label), element('dd', value ?? '미정'));
+    details.append(field);
+  }
+  body.append(details);
+  if (venue.notes) body.append(element('p', venue.notes));
+  for (const [label, url] of [['네이버 지도에서 보기 ↗', venue.directionsUrl], ['호텔 웹사이트 ↗', venue.websiteUrl]]) {
+    if (!url) continue;
+    const link = element('a', label, 'directions');
+    link.href = url;
+    link.target = '_blank';
+    link.rel = 'noopener noreferrer';
+    body.append(link);
+  }
+
+  content.append(body);
+  dialog.showModal();
+  dialog.scrollTop = 0;
+}
+
+byId('close-detail').addEventListener('click', () => dialog.close());
+dialog.addEventListener('click', (event) => {
+  if (event.target !== dialog) return;
+  const bounds = dialog.getBoundingClientRect();
+  if (event.clientX < bounds.left || event.clientX > bounds.right ||
+      event.clientY < bounds.top || event.clientY > bounds.bottom) dialog.close();
+});
+
+const tileSize = 256;
+const minZoom = 4;
+const maxZoom = 19;
+let zoom = 15;
+let center;
+let markers = [];
+let tileNodes = new Map();
+
+function project({ lat, lng }, level) {
+  const size = tileSize * 2 ** level;
+  const latitude = Math.max(-85, Math.min(85, lat)) * Math.PI / 180;
+  return {
+    x: (lng + 180) / 360 * size,
+    y: (1 - Math.asinh(Math.tan(latitude)) / Math.PI) / 2 * size,
+  };
+}
+
+function updateMapMessage() {
+  const images = [...tileNodes.values()];
+  mapMessage.hidden = images.some((image) => image.naturalWidth > 0);
+  mapMessage.textContent = images.every((image) => image.complete)
+    ? '배경 지도를 불러올 수 없어요'
+    : '지도 불러오는 중';
+}
+
+function renderMap() {
+  if (!center) return;
+  const width = map.clientWidth;
+  const height = map.clientHeight;
+  const left = center.x - width / 2;
+  const top = center.y - height / 2;
+  const tileCount = 2 ** zoom;
+  const nextTiles = new Map();
+
+  for (let y = Math.floor(top / tileSize); y <= Math.floor((top + height) / tileSize); y++) {
+    if (y < 0 || y >= tileCount) continue;
+    for (let x = Math.floor(left / tileSize); x <= Math.floor((left + width) / tileSize); x++) {
+      const key = `${zoom}/${x}/${y}`;
+      let tile = tileNodes.get(key);
+      if (!tile) {
+        tile = element('img');
+        tile.alt = '';
+        tile.addEventListener('load', updateMapMessage);
+        tile.addEventListener('error', () => {
+          tile.style.visibility = 'hidden';
+          updateMapMessage();
+        });
+        const wrappedX = ((x % tileCount) + tileCount) % tileCount;
+        tile.src = `https://tile.openstreetmap.org/${zoom}/${wrappedX}/${y}.png`;
+        tiles.append(tile);
+      }
+      tile.style.left = `${x * tileSize - left}px`;
+      tile.style.top = `${y * tileSize - top}px`;
+      nextTiles.set(key, tile);
+    }
+  }
+  for (const [key, tile] of tileNodes) {
+    if (!nextTiles.has(key)) tile.remove();
+  }
+  tileNodes = nextTiles;
+  updateMapMessage();
+
+  for (const { venue, pin } of markers) {
+    const point = project(venue.location, zoom);
+    const worldWidth = tileSize * tileCount;
+    const dx = point.x - center.x - Math.round((point.x - center.x) / worldWidth) * worldWidth;
+    const dy = point.y - center.y;
+    pin.style.left = `${width / 2 + dx}px`;
+    pin.style.top = `${height / 2 + dy}px`;
+    pin.hidden = Math.abs(dx) > width / 2 || Math.abs(dy) > height / 2;
+  }
+  byId('zoom-in').disabled = zoom === maxZoom;
+  byId('zoom-out').disabled = zoom === minZoom;
+}
+
+function setZoom(next) {
+  if (!center || next < minZoom || next > maxZoom) return;
+  const scale = 2 ** (next - zoom);
+  center = { x: center.x * scale, y: center.y * scale };
+  zoom = next;
+  renderMap();
+}
+
+function fitVenues() {
+  if (!markers.length) return;
+  for (zoom = 15; zoom >= minZoom; zoom--) {
+    const points = markers.map(({ venue }) => project(venue.location, zoom));
+    const xs = points.map(({ x }) => x);
+    const ys = points.map(({ y }) => y);
+    const left = Math.min(...xs), right = Math.max(...xs);
+    const top = Math.min(...ys), bottom = Math.max(...ys);
+    if (zoom === minZoom || (right - left <= map.clientWidth - 90 && bottom - top <= map.clientHeight - 90)) {
+      center = { x: (left + right) / 2, y: (top + bottom) / 2 };
+      break;
+    }
+  }
+  renderMap();
+}
+
+byId('zoom-in').addEventListener('click', () => setZoom(zoom + 1));
+byId('zoom-out').addEventListener('click', () => setZoom(zoom - 1));
+new ResizeObserver(renderMap).observe(map);
+
+let drag;
+map.addEventListener('pointerdown', (event) => {
+  if (!center || event.button !== 0 || event.target.closest('button')) return;
+  drag = { id: event.pointerId, x: event.clientX, y: event.clientY, center };
+  map.setPointerCapture(event.pointerId);
+});
+map.addEventListener('pointermove', (event) => {
+  if (drag?.id !== event.pointerId) return;
+  const size = tileSize * 2 ** zoom;
+  center = {
+    x: ((drag.center.x + drag.x - event.clientX) % size + size) % size,
+    y: Math.max(0, Math.min(size, drag.center.y + drag.y - event.clientY)),
+  };
+  renderMap();
+});
+map.addEventListener('lostpointercapture', () => { drag = undefined; });
+
+function addVenue(venue) {
+  const card = element('button', null, 'venue-card');
+  card.type = 'button';
+  if (venue.photos?.[0]) {
+    const thumbnail = photoImage(venue.photos[0]);
+    thumbnail.alt = '';
+    card.append(thumbnail);
+  }
+  const text = element('span');
+  text.append(element('strong', venue.name), element('small', [venue.area, venue.hall].filter(Boolean).join(' · ')));
+  const arrow = element('span', '↗');
+  arrow.setAttribute('aria-hidden', 'true');
+  card.append(text, arrow);
+  card.addEventListener('click', () => showVenue(venue));
+  byId('venue-list').append(card);
+
+  if (!venue.location) return;
+  const pin = element('button', null, 'pin');
+  pin.type = 'button';
+  pin.setAttribute('aria-label', `${venue.name} 상세 정보`);
+  pin.title = venue.name;
+  const heart = element('span', '♡');
+  heart.setAttribute('aria-hidden', 'true');
+  pin.append(heart);
+  pin.addEventListener('click', () => showVenue(venue));
+  pins.append(pin);
+  markers.push({ venue, pin });
+}
+
+try {
+  const response = await fetch('./data/venues.json');
+  if (!response.ok) throw new Error(`Venue data HTTP ${response.status}`);
+  const { venues } = await response.json();
+  for (const venue of venues) addVenue(venue);
+  byId('count').textContent = `${venues.length}곳`;
+  if (markers.length) fitVenues();
+  else mapMessage.textContent = '지도에 표시할 예식장이 없어요';
+} catch (error) {
+  console.error(error);
+  byId('load-error').hidden = false;
+  mapMessage.textContent = '예식장 위치를 불러올 수 없어요';
+}
+
+if ('serviceWorker' in navigator) {
+  navigator.serviceWorker.register('./sw.js').catch(console.error);
+}

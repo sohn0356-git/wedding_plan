@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f8f5ee">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="description" content="지도에서 예식장 위치를 살펴보고 견적과 일정을 정리하는 개인 결혼 준비 노트">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" href="./assets/icon-192.png">
+  <link rel="apple-touch-icon" href="./assets/icon-192.png">
+  <link rel="stylesheet" href="./style.css">
+  <script src="./app.js" type="module"></script>
+  <title>우리의 결혼 준비</title>
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="./"><span aria-hidden="true">♡</span> 우리의 결혼 준비</a>
+    <button id="install" class="install" type="button" hidden>홈 화면에 추가</button>
+  </header>
+  <main>
+    <section class="hero" aria-labelledby="title">
+      <div class="hero-copy">
+        <p class="eyebrow" lang="en">THE WEDDING NOTE</p>
+        <h1 id="title">우리의<br>결혼 준비<span>.</span></h1>
+        <p>지도로 예식장을 살펴보고,<br>마음에 드는 홀의 견적과 일정을 확인해요.</p>
+        <a class="hero-link" href="#venues">예식장 지도 보기 <span aria-hidden="true">↓</span></a>
+      </div>
+      <div class="hero-photo" role="img" aria-label="흰 꽃으로 장식된 웨딩홀 참고 이미지"></div>
+    </section>
+    <section id="venues" class="venues" aria-labelledby="venues-title">
+      <div class="section-heading">
+        <p class="eyebrow" lang="en">VENUE GUIDE</p>
+        <h2 id="venues-title">예식장 지도</h2>
+        <p>지도 위 핀을 누르면 예식장 상세 정보가 열려요.</p>
+      </div>
+      <div class="venue-layout">
+        <div class="map-frame">
+          <div id="map" class="map" role="region" aria-label="예식장 위치 지도"><div id="tiles" aria-hidden="true"></div><div id="pins"></div></div>
+          <div class="map-controls"><button id="zoom-in" type="button" aria-label="지도 확대">+</button><button id="zoom-out" type="button" aria-label="지도 축소">−</button></div>
+          <span id="map-message" class="map-message">지도 불러오는 중</span>
+          <a class="attribution" href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap</a>
+        </div>
+        <aside class="venue-list" aria-labelledby="list-title">
+          <h3 id="list-title">예식장 목록 <span id="count"></span></h3>
+          <div id="venue-list"></div>
+          <p id="load-error" role="status" hidden>예식장 정보를 불러올 수 없어요. 페이지를 새로고침해 주세요.</p>
+        </aside>
+      </div>
+    </section>
+  </main>
+  <footer><span aria-hidden="true">♡</span> 우리의 결혼 준비</footer>
+  <dialog id="detail" aria-labelledby="detail-title">
+    <button id="close-detail" class="close" type="button" aria-label="상세 정보 닫기" autofocus>×</button>
+    <div id="detail-content"></div>
+  </dialog>
+</body>
+</html>

@@ -1,0 +1,26 @@
+{
+  "version": 1,
+  "venues": [
+    {
+      "id": "amanti-seoul",
+      "name": "아만티 호텔 서울",
+      "hall": "아만티홀",
+      "area": "서울 마포구 · 홍대",
+      "address": "서울특별시 마포구 월드컵북로 31",
+      "location": { "lat": 37.557136, "lng": 126.918704 },
+      "photos": [
+        {
+          "src": "./assets/ballroom.webp",
+          "alt": "흰 꽃으로 장식된 웨딩홀",
+          "caption": "웨딩홀 분위기 참고 이미지 · AI 생성"
+        }
+      ],
+      "pricing": { "currency": "KRW", "hallRental": 5000000, "mealPerGuest": 95000, "minimumGuests": 200 },
+      "eventDateTime": "2027-05-15T12:30:00+09:00",
+      "isExample": true,
+      "directionsUrl": "https://map.naver.com/p/search/아만티%20호텔%20서울",
+      "websiteUrl": "https://www.hotelamanti.com/",
+      "notes": "방문 상담에서 희망 예식 시간, 보증 인원, 주차 지원과 식대에 포함된 항목을 확인하기."
+    }
+  ]
+}
