@@ -299,7 +299,11 @@ function photoImage(photo, className) {
   image.src = photo.src;
   image.alt = photo.alt;
   image.loading = 'lazy';
-  image.addEventListener('error', () => image.remove(), { once: true });
+  image.referrerPolicy = 'no-referrer';
+  image.addEventListener('error', () => {
+    if (photo.fallbackSrc && image.getAttribute('src') !== photo.fallbackSrc) { image.src = photo.fallbackSrc; return; }
+    image.remove();
+  });
   return image;
 }
 
