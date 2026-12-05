@@ -391,6 +391,53 @@
       "verificationStatus": "웨딩 플랫폼 사진 4장 검색 결과 확인 및 등록. 앱 내 로딩 미검증.",
       "prosConsReviewStatus": "partial-review",
       "locationVerification": "주소 기반 근사 좌표, 건물 중심점 미검증"
+    },
+    {
+      "id": "grand-convention-dangsan",
+      "name": "그랜드컨벤션센터 당산",
+      "hall": "그랜드홀 / 리젠시홀",
+      "area": "서울 영등포구 · 당산",
+      "address": "서울 영등포구 양평로 58",
+      "location": {
+        "lat": 37.5344,
+        "lng": 126.9008
+      },
+      "locationVerification": "당산역 인근 근사 좌표, 건물 중심점 미검증",
+      "photos": [],
+      "pricing": {
+        "currency": "KRW",
+        "hallRental": [
+          6800000,
+          8700000
+        ],
+        "mealPerGuest": [
+          69000,
+          85000
+        ],
+        "minimumGuests": 250,
+        "sourceUrl": "https://www.grandconvention.co.kr/guide/price/",
+        "conditions": "2027년 공식 할인 공개가(비수기·성수기 통합 범위), 정상가 대관 950만원 식대 9만원. 보증인원은 아이티웨딩 참고. 2028년 1월 미확정."
+      },
+      "eventDateTime": null,
+      "isExample": false,
+      "directionsUrl": "https://map.naver.com/p/search/그랜드컨벤션센터",
+      "websiteUrl": "https://www.grandconvention.co.kr/",
+      "notes": "상담 02-3667-7776, 월요일 휴무. 공식 안내 주차 약 600대. 두 홀 층고 6m, 버진로드 27m.",
+      "pros": [
+        "당산역 2·9호선 접근성",
+        "웨딩 전용 건물, 공식 안내 주차 약 600대",
+        "두 홀 층고 6m 및 27m 버진로드"
+      ],
+      "cons": [
+        "공식 안내 주말 교통체증 주의",
+        "실제 주차 대기 및 식사 품질은 후기 검증 필요"
+      ],
+      "prosConsBasis": "공식 시설 안내 기반, 개인 후기 미조사",
+      "prosConsSources": [
+        "https://www.grandconvention.co.kr/about/",
+        "https://www.grandconvention.co.kr/location/",
+        "https://www.grandconvention.co.kr/wedding/other/"
+      ]
     }
   ]
 }
