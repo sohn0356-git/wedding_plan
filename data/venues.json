@@ -704,6 +704,39 @@
         "meal": 8,
         "hall": 8
       }
+    },
+    {
+      "id": "yeoyulri-yeouido",
+      "name": "웨딩여율리",
+      "hall": "라온제나홀",
+      "area": "서울 영등포구 · 여의도",
+      "address": "서울 영등포구 국제금융로6길 26 한국노총빌딩 5층",
+      "location": null,
+      "photos": [],
+      "pricing": {
+        "currency": "KRW",
+        "hallRental": [
+          9800000,
+          11000000
+        ],
+        "mealPerGuest": [
+          85000,
+          95000
+        ],
+        "minimumGuests": 200,
+        "sourceUrl": "https://audi-design.co.kr/wedding/halls/85b6ba8e",
+        "conditions": "웨딩북·다이렉트·아이웨딩 공개 참고가. 보증인원 200~300명, 2028년 1월 실제 견적 별도 확인."
+      },
+      "eventDateTime": null,
+      "isExample": false,
+      "directionsUrl": "https://map.naver.com/p/search/%EC%9B%A8%EB%94%A9%EC%97%AC%EC%9C%A8%EB%A6%AC",
+      "websiteUrl": "https://www.yyrwed.com/main/",
+      "notes": "단독홀 250석, 70분 분리예식, 뷔페, 여의도역 5번 출구 도보 3분. 주차 400~600대(자료별 차이), 하객 2시간 무료. 평점은 공개 후기 기반 자체 평가. 좌표와 사진 URL 미확인. https://www.weddingnote.co.kr/halls/seoul/wedding-yeoyulri",
+      "ratings": {
+        "parking": 8,
+        "meal": 10,
+        "hall": 8
+      }
     }
   ]
 }
